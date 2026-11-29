@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internationales Rechnungswesen Kurzskript</title>
+<style>
+:root{--ink:#17202f;--muted:#5b6475;--line:#cfd3dc;--accent:#12285c;--gold:#e8a900;
+--rec-bg:#ffe6f2;--rec-bar:#e0227f;--rec-ink:#9c1259;--merke-bg:#fff6d6;--merke-bar:#e8a900;
+--ex-bg:#eef7ee;--ex-bar:#3a8f4e;--formel-bg:#eef0f5}
+@page{size:A4;margin:12mm 12mm 13mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:11.0pt/1.32 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:.5px}
+h1{font-size:17pt;margin:0 0 2px;color:var(--accent)}
+.sub{margin:0 0 5px;color:var(--muted);font-size:8.5pt}
+.legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:8pt;margin:0 0 6px;padding:4px 6px;border:1px solid var(--line);border-radius:5px}
+.legend span{padding:0 5px;border-left:3px solid var(--line)}
+.legend .rec{border-left-color:var(--rec-bar)}
+.legend .m{background:var(--merke-bg);border-left-color:var(--merke-bar)}
+.legend .e{background:var(--ex-bg);border-left-color:var(--ex-bar)}
+section.chapter{margin:0 0 6px}
+section.chapter h2{font-size:12.5pt;margin:9px 0 3px;color:var(--accent);border-bottom:2px solid var(--gold);padding-bottom:1px;break-after:avoid}
+section.chapter h3{font-size:10pt;margin:6px 0 1px;color:var(--accent);break-after:avoid}
+p{margin:2px 0}
+ul,ol{margin:1px 0 2px;padding-left:15px}
+li{margin:0 0 .5px}
+li>ul,li>ol{margin:0}
+.rec{background:var(--rec-bg);color:var(--rec-ink)}
+span.rec{padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+div.rec{border-left:3px solid var(--rec-bar);padding:2px 6px;margin:3px 0;border-radius:0 4px 4px 0}
+div.rec ul,div.rec ol{margin:1px 0}
+table.rec{background:var(--rec-bg);color:var(--rec-ink)}
+table{border-collapse:collapse;margin:3px 0;width:100%;font-size:10.2pt;line-height:1.22}
+th,td{border:.5px solid var(--line);padding:1px 4px;text-align:left;vertical-align:top}
+th{background:var(--formel-bg)}
+table.rec th,table.rec td,div.rec table th,div.rec table td{border-color:var(--rec-bar);background:transparent}
+tr{break-inside:avoid}
+.merke{background:var(--merke-bg);border-left:3px solid var(--merke-bar);padding:2px 6px;margin:3px 0;border-radius:0 4px 4px 0}
+.formel{background:var(--formel-bg);border-left:3px solid var(--accent);padding:1px 6px;margin:2px 0;
+ font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.2pt;white-space:pre-wrap;border-radius:0 4px 4px 0}
+.exercise{background:var(--ex-bg);border-left:3px solid var(--ex-bar);padding:2px 6px;margin:3px 0;border-radius:0 4px 4px 0;break-inside:avoid}
+.exercise p{margin:1px 0}
+.sol{color:#1f4d2b}
+footer{font-size:7.5pt;color:var(--muted);margin-top:6px}
+</style></head>
+<body>
+<h1>Internationales Rechnungswesen – Kurzskript</h1>
+<p class="sub">Klausurthemen auf einen Blick · MBS WS 2026 (Prof. Dr. Dirk Stauder)</p>
+<div class="legend">
+ <span>Normal = Folieninhalt</span>
+ <span class="rec">Pink = recherchiert, nicht auf den Folien</span>
+ <span class="m">Merke / Formel</span>
+ <span class="e">Übung mit Lösung</span>
+</div>
+<section class="chapter" id="kap01">
+
+<h2>01 · Einführung: Warum Accounting?</h2>
+
+<h3>Warum Accounting?</h3>
+<ul>
+<li>Accounting-System = Informationssystem des Unternehmens (wie eine Datenbank): Einzelbuchungen (Rohdaten) → Abschluss (Bilanz, GuV, …) → Reports je Nutzergruppe</li>
+<li>Kette (Pathways Commission): wirtschaftliche Tätigkeit → „Shades of Gray“ → Accounting Judgments (Critical Thinking) → Useful Information → Good Decisions → Prosperous Society; „Consequences“ wirken zurück (Kreislauf)</li>
+<li><span class="rec">Warum veröffentlichte Rechnungslegung? Informationsasymmetrie: Manager (Agents) wissen mehr als Eigentümer/Geldgeber (Principals); geprüfte Abschlüsse senken Agency Costs (Jensen/Meckling 1976; Zusammenhang nicht an Primärquelle belegt)</span></li>
+</ul>
+
+<h3>Nutzer von Accounting-Informationen</h3>
+<ul>
+<li>Intern: (Top-)Management (Wie geht es uns? Wo investieren? Strategie angemessen?); alle anderen extern, angewiesen auf veröffentlichte Abschlüsse</li>
+<li>Kapitalgeber: Aktionäre (Gute Investition? Dividende? Kaufen/halten/verkaufen) vs. Gläubiger/Kreditgeber (Zinsen zahlbar? Rückzahlung?)</li>
+<li>Mitarbeiter/Gewerkschaften (Arbeitsplatzsicherheit, Lohnspielraum); Kunden/Zulieferer (zuverlässiger Geschäftspartner?)</li>
+<li>Informationsvermittler (Analysten, Ratingagenturen, Presse): helfen Investoren</li>
+<li>Steuerbehörden (Steuerschuld); Regulierer (Monopolgewinne, Preisregulierung); Öffentlichkeit (Corporate Citizen); (potenzielle) Wettbewerber (Markteintritt)</li>
+</ul>
+<div class="merke"><strong>Merke:</strong> Verschiedene Nutzer stellen verschiedene Fragen an dieselben Zahlen → Entscheidungsnützlichkeit (Decision Usefulness).</div>
+
+<h3>Empirische Evidenz: Earnings Management</h3>
+<ul>
+<li>Fig. 5.6: Gewinn/Marktwert EK, US-Firmen 1988–2000, 47.847 Company-Years
+<ul>
+<li>kleine Verluste links von null ≈ 400 je Klasse, kleine Gewinne rechts ≈ 800–850 → Knick („Kink“) bei null: zu wenige kleine Verluste, zu viele kleine Gewinne</li>
+</ul></li>
+<li>Fig. 5.7: Analystenprognosefehler (I/B/E/S) = EPS − Konsensprognose
+<ul>
+<li>Klasse 0 am höchsten (≈ 5.000), +1 ≈ 4.000, −1 ≈ 2.500 → asymmetrisch: „meet or beat“</li>
+</ul></li>
+<li>Erklärungen für Knick bei null: Steueroptimierung passt eher nicht (würde Gewinne senken); Hauptgrund psychologisch: Verlust alarmiert Aktionäre, Banken, Lieferanten, Mitarbeitende</li>
+<li>Stellschrauben: Rückstellungen (Accruals), Abschreibungsmethode/Nutzungsdauer, Umsatzzeitpunkt</li>
+<li><span class="rec">Earnings Management ≠ Bilanzbetrug: meist innerhalb der Regeln, Betrug verletzt Regeln (Healy/Wahlen 1999); Dechow/Richardson/Tuna (2003): Knick starker Hinweis, aber kein Beweis</span></li>
+<li><span class="rec">IFRS 18 ersetzt IAS 1 (ab Berichtsperioden ab 1.1.2027): vom Management definierte Kennzahlen (MPMs, z. B. „bereinigtes EBITDA“) müssen im Anhang erklärt und übergeleitet werden</span></li>
+</ul>
+<div class="merke"><strong>Merke:</strong> Earnings Management = Ermessensspielräume nutzen, um Schwellen (null, Analystenkonsens) zu überspringen; Hinweis im Aggregat, kein Beweis im Einzelfall.</div>
+
+<h3>Beispiel Bayer / Wirtz</h3>
+<ul>
+<li>Bayer AG: Sponsor, kein operatives Fußballgeschäft; Bayer 04 Leverkusen = 100 %-Tochter</li>
+<li>Konzernabschluss (Konsolidierung): Mutter + Töchter wie ein Unternehmen; maßgeblich ist Beherrschung (Kontrolle), nicht das Geschäftsfeld</li>
+<li>Wirtz-Transfer (gemeldet 116 Mio. £) → Ertrag in Konzern-GuV Q2 2025; Konzerninternes (z. B. Sponsorgeld) wird eliminiert</li>
+<li>Einmalertrag aus Nebengeschäft → schlechtere Earnings Quality; Aktie unter Dax-Verlierern 6.8.2025 (nur Folienscreenshot, nicht verifiziert)</li>
+</ul>
+
+<h3>Betrug, Goodwill Impairment, Rückstellungen</h3>
+<ul>
+<li>Wirecard (2020): 1,9 Mrd. € Guthaben fehlen, CEO Braun verhaftet, Insolvenz; Kurs von ≈ 200 € auf nahe null.</li>
+<li>Goodwill = Kaufpreis − Zeitwert der identifizierbaren Vermögenswerte abzgl. Schulden (Marktposition, Kundenstamm, Synergien)</li>
+<li>Impairment = außerplanmäßige Wertminderung; Aufwand ohne Zahlungsabfluss, mindert Gewinn und EK</li>
+<li><span class="rec">IFRS: Impairment-Only-Modell, keine planmäßige Goodwill-Abschreibung, Wertminderungstest nach IAS 36 (mind. jährlich, Standardtext nicht abgerufen)</span></li>
+<li>Deutsche Bank Q3 2015: Wertminderung Goodwill/Immaterielles ≈ 5,8 Mrd. € (CB&amp;S, PBC) + 0,6 Mrd. € Hua Xia Bank (19,99 %)</li>
+<li>VW-Diesel 2015: 16,2 Mrd. € im Operativen Ergebnis = 7,8 (Rückstellungen Feldmaßnahmen/Rückkäufe) + 7,0 (Rechtsrisiken) + 0,8 (Wertminderungen) + 0,6 (Vertriebsprogramme)</li>
+</ul>
+<div class="merke"><strong>Merke:</strong> Rückstellung = Verpflichtung mit ungewisser Höhe/Fälligkeit, aber wahrscheinlich und verlässlich schätzbar (IAS 37); Aufwand sofort, Zahlung später. Schätzungen = Ermessen.</div>
+
+<h3>Übungen</h3>
+<div class="exercise"><p><strong>Übung 01.1 – VW-Rückstellungen:</strong> VW 2015: Dieselaufwand 16,2 Mrd. € (Rückstellungen Feldmaßnahmen/Rückkäufe 7,8; Rechtsrisiken 7,0; Wertminderungen 0,8; Vertriebsprogramme 0,6). (a) Passen die Teilbeträge? (b) Umsatzkosten, wenn 0,9 in Vertriebskosten und 7,0 in sonstigen betrieblichen Aufwendungen stehen? (c) Warum Rückstellung trotz fehlendem Geldfluss?</p><p class="sol"><strong>Lösung:</strong> (a) 7,8 + 7,0 + 0,8 + 0,6 = <strong>16,2 Mrd. €</strong>, passt. (b) 16,2 − 0,9 − 7,0 = <strong>8,3 Mrd. €</strong>. (c) Auslösendes Ereignis liegt in der Vergangenheit, Abfluss wahrscheinlich, Höhe schätzbar → Aufwand sofort (IAS 37); sonst Gewinn/EK 2015 zu optimistisch.</p></div>
+<div class="exercise"><p><strong>Übung 01.2 – Wirtz in der Bilanz:</strong> Erkläre (a) warum Erlöse aus dem Spielerverkauf im Bayer-Abschluss erscheinen, (b) warum Bayer trotzdem „kein operatives Fußballgeschäft“ sagt, (c) warum Anleger verärgert sein können.</p><p class="sol"><strong>Lösung:</strong> (a) 100 %-Tochter, beherrscht → Konsolidierung; Erträge ggü. Dritten gehen in die Konzern-GuV, Konzerninternes wird eliminiert. (b) Sponsor; Konsolidierung folgt der <strong>Kontrolle</strong>, nicht dem Geschäftsfeld. (c) Einmalertrag sagt nichts über Ertragskraft des Kerngeschäfts → geringere <strong>Earnings Quality</strong>.</p></div>
+
+</section><section class="chapter" id="kap02">
+
+<h2>02 · Internationale Rechnungslegung, IASB, Endorsement</h2>
+
+<h3>Gründe für Rechnungslegung und internationale Rechnungslegung</h3>
+<ul>
+<li>Funktionen des Abschlusses (<strong>I-A-D</strong>):
+ <ul>
+ <li><strong>Information</strong>: externe Adressaten (Investoren, Gläubiger, Analysten, Behörden, Mitarbeiter) über Vermögens-, Finanz-, Ertragslage; IFRS: „entscheidungsnützliche Information“</li>
+ <li><strong>Ausschüttung</strong>: Ausschüttungsbemessung, Gläubigerschutz</li>
+ <li><strong>Dokumentation</strong>: Geschäftsvorfälle nachvollziehbar, beweiskräftig festhalten</li>
+ </ul></li>
+<li>Gründe für internationale Rechnungslegung:
+ <ul>
+ <li>Vergleichbarkeit (erleichtert Adressaten den Vergleich, vereinheitlicht rechtliche Grundlagen)</li>
+ <li>Harmonisierung &amp; Standardisierung von Informationsflüssen</li>
+ <li>geringere Abschlusskosten internationaler Konzerne (ein Standard statt je Land ein Abschluss/Überleitung)</li>
+ <li>bessere Funktionsweise der Kapitalmärkte (weniger Informationsasymmetrie)</li>
+ <li>einfachere internationale Transaktionen (z. B. M&amp;A)</li>
+ </ul></li>
+</ul>
+
+<h3>Meilensteine und Anwendungskreis</h3>
+<ul>
+<li><strong>29.06.1973</strong>: Gründung IASC (London), Ziel weltweite Harmonisierung → <strong>2001</strong>: Neuordnung, Standards vom IASB unter dem Dach der IFRS Foundation → <strong>2002</strong>: IAS-Verordnung (EU) → <strong>ab 1.1.2005</strong> IFRS-Pflicht (Eselsbrücke „73 – 01 – 02 – 05“)</li>
+<li><strong>IAS</strong> = alte IASC-Standards (teils weiter gültig); <strong>IFRS</strong> = IASB-Standards seit 2001, im weiteren Sinn das ganze Regelwerk</li>
+<li>Nebeneinander: nationale GAAP (z. B. HGB), IFRS, US-GAAP; Überführung in EU-Recht per „Endorsement“</li>
+<li>IAS-Verordnung (EG) Nr. 1606/2002: Pflicht für <strong>Konzernabschlüsse</strong> von Unternehmen, deren Wertpapiere am Bilanzstichtag an einem <strong>geregelten Markt</strong> eines Mitgliedstaats zugelassen sind (= kapitalmarktorientiert), Geschäftsjahre ab 1.1.2005; Mitgliedstaatenwahlrecht: Übergang bei bestimmten Gesellschaften erst ab 2007</li>
+<li>Deutschland: Rechtsgrundlage § 315e Abs. 1 HGB, § 11 Abs. 6 PublG</li>
+<li>International: <strong>168 Jurisdiktionen</strong> (Stand Sept. 2024; Karte blau = IFRS vorgeschrieben/erlaubt/feste Termine, gelb = Konvergenz/Einführung angestrebt, z. B. USA); <strong>27.000</strong> inländisch börsennotierte Unternehmen an <strong>88</strong> Börsen nutzen IFRS (Stand 2018; ≈ 307 je Börse); immer Datum/Quelle nennen</li>
+</ul>
+<div class="formel">IFRS-Pflicht = Konzernabschluss + Zulassung zum geregelten Markt + Geschäftsjahr ab 1.1.2005</div>
+
+<h3>IFRS in Deutschland (Matrix)</h3>
+<table>
+<thead><tr><th>Abschluss</th><th>kapitalmarktorientiert</th><th>nicht kapitalmarktorientiert</th></tr></thead>
+<tbody>
+<tr><td>Konzernabschluss</td><td>IFRS-Pflicht</td><td>Wahlrecht (HGB oder IFRS)</td></tr>
+<tr><td>Einzelabschluss</td><td colspan="2">HGB (Mitgliedstaatenwahlrecht, Art. 5 IAS-VO)</td></tr>
+</tbody>
+</table>
+<ul>
+<li>„Sonstige Rechtsformen“: Konzernabschlussregel nur für bestimmte Unternehmen (§ 264a, § 340l HGB, §§ 9, 11 PublG)</li>
+</ul>
+<div class="merke"><strong>Merke:</strong> (1) Konzernabschluss &amp; kapitalmarktorientiert → IFRS-Pflicht; (2) Konzernabschluss &amp; nicht kapitalmarktorientiert → Wahlrecht; (3) Einzelabschluss → HGB, auch bei kapitalmarktorientierten Unternehmen.</div>
+
+<h3>Organisation des IASB</h3>
+<ul>
+<li>Dreistufig (Three-tier): <strong>Monitoring Board</strong> (Public accountability, überwacht Trustees) → <strong>Trustees</strong> (Governance &amp; Oversight, überwachen IASB) → <strong>IFRS Foundation mit IASB</strong> (unabhängige Standardsetzung) + <strong>IFRS Interpretations Committee</strong></li>
+<li>Beratend: <strong>IFRS Advisory Council</strong> (berät IASB und Trustees), ASAF u. a.</li>
+<li>Gewaltenteilung: IASB unabhängig, aber kontrolliert; Monitoring Board = Vertreter öffentlicher Kapitalmarktaufsichten (Legitimation)</li>
+</ul>
+<div class="rec"><ul><li>ISSB (seit 2021, Sustainability-Standards IFRS S1/S2) fehlt auf der Folie von 2015; Struktur heute: Monitoring Board, Trustees, IASB und ISSB. <a href="https://ifrs.org/about-us/our-structure" target="_blank">ifrs.org</a></li></ul></div>
+
+<h3>Standardsetzungsprozess (Due Process)</h3>
+<ul>
+<li>Research → (<strong>Discussion Paper</strong>, optional, + Public Consultation) → Proposal → <strong>Exposure Draft</strong> (Pflicht, + Public Consultation) → <strong>Published IFRS</strong> + Feedback Statement → <strong>Post-implementation Review</strong></li>
+<li>Begleitend: Outreach, Input der Beteiligten</li>
+</ul>
+
+<h3>Endorsement in der EU</h3>
+<ul>
+<li>IASB-Standard ist in der EU erst nach Übernahme verbindlich (daher „IFRS as endorsed by the EU“; Bayer-Vermerk „EU endorsement pending“)</li>
+<li>Ablauf: <strong>IASB</strong> veröffentlicht → <strong>EFRAG</strong> prüft, hört Stakeholder an, gibt Empfehlung → <strong>EU-Kommission</strong> ↔ <strong>ARC</strong> (Mitgliedstaaten stimmen ab) → Vorlage an <strong>EU-Parlament</strong> und <strong>Rat</strong> (Kontrolle/Einspruch)</li>
+</ul>
+<div class="merke"><strong>Merke:</strong> IASB erarbeitet, EFRAG berät, ARC stimmt ab, Kommission entscheidet formell (Verordnung), Parlament/Rat kontrollieren. Eselsbrücke: IASB → EFRAG → ARC → Kommission → Parlament/Rat.</div>
+<div class="rec"><ul>
+<li>Endorsement erfolgt per Kommissionsverordnung (unmittelbar wirksam); IFRS-Pflicht ergibt sich direkt aus Art. 4 IAS-VO, § 315e HGB ergänzt. Folie nennt „§ 315a HGB n.F.“: alte Zählung, aktuell § 315e (nicht verifiziert). <a href="https://www.haufe.de/id/kommentar/bertramkesslermueller-haufe-hgb-bilanz-kommentar-hgb-315e-konzernabschluss-nach-internationalen-rechnungslegungsstandards-HI2222883.html" target="_blank">Haufe</a></li>
+<li>IFRS 18 (ersetzt IAS 1, neue Struktur der Ergebnisrechnung): EU-Übernahme per VO (EU) 2026/338, Anwendung ab 1.1.2027 (nicht im Original verifiziert). <a href="https://www.xbrl.org/news/eu-officially-adopts-ifrs-18/" target="_blank">XBRL Int.</a></li>
+<li>Carve-out: EU muss Standards nicht unverändert übernehmen, z. B. IAS 39 (Makro-Hedging); EU-IFRS ≠ immer volles IASB-IFRS. <a href="https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm27190" target="_blank">HMRC</a></li>
+</ul></div>
+
+<h3>Hierarchie der IFRS</h3>
+<ul>
+<li>Verbindlich: <strong>Standards</strong> (IFRS/IAS) und <strong>Interpretationen</strong> (IFRIC, früher SIC)</li>
+<li>Nicht zwingend: <strong>Rahmenkonzept</strong> (Framework), Implementation Guidance, Basis for Conclusions (erklärt, warum der IASB so entschied; nicht Teil des Standards)</li>
+<li>Pyramide von unten: Rahmenkonzept → IAS/IFRS → IFRIC/SIC; „IFRS“ im engeren Sinn = Standards + Interpretationen</li>
+</ul>
+<div class="merke"><strong>Merke:</strong> Rahmenkonzept ist Grundlage und Lückenfüller, setzt aber keinen Standard außer Kraft; die konkreteste Regel gilt zuerst.</div>
+<div class="rec"><ul><li>Fehlt eine Regelung (IAS 8.10–12): Methode mit relevanten, verlässlichen Infos entwickeln; zuerst IFRS zu ähnlichen Fragen (Analogie), dann Rahmenkonzept, zusätzlich andere Standardsetzer/Fachliteratur/Branchenpraxis. <a href="https://www.ifrs.org/content/dam/ifrs/supporting-implementation/agenda-decisions/2011/ias-8-march-2011.pdf" target="_blank">IFRS IC</a></li></ul></div>
+
+<h3>Übungen</h3>
+
+<div class="exercise"><p><strong>Übung 02.1 – Wahr oder falsch:</strong> (a) Das IASB wurde 1973 gegründet. (b) Die IAS-VO verpflichtet alle EU-Unternehmen zu IFRS im Einzelabschluss. (c) EFRAG entscheidet verbindlich über die Geltung von Standards. (d) Das Discussion Paper ist optional.</p><p class="sol"><strong>Lösung:</strong> (a) <strong>falsch</strong>, 1973 IASC, IASB seit 2001. (b) <strong>falsch</strong>, Pflicht nur für Konzernabschlüsse kapitalmarktorientierter Unternehmen. (c) <strong>falsch</strong>, EFRAG berät, die Kommission entscheidet. (d) <strong>wahr</strong>, der Exposure Draft ist Pflicht.</p></div>
+
+<div class="exercise"><p><strong>Übung 02.2 – IFRS-Pflicht, Wahlrecht oder HGB?:</strong> Deutschland. (a) A-AG, Aktien im geregelten Markt zugelassen: Konzernabschluss? (b) Einzelabschluss der A-AG? (c) B-GmbH, Mutter eines nicht kapitalmarktorientierten Konzerns: Konzernabschluss?</p><p class="sol"><strong>Lösung:</strong> (a) <strong>IFRS-Pflicht</strong> (§ 315e Abs. 1 HGB, Art. 4 IAS-VO). (b) <strong>HGB</strong> (Einzelabschluss). (c) <strong>Wahlrecht</strong> HGB oder IFRS (§ 315e Abs. 3 HGB).</p></div>
+
+<div class="exercise"><p><strong>Übung 02.3 – Endorsement-Reihenfolge:</strong> Ordne: (a) Abstimmung im ARC, (b) Veröffentlichung der Verordnung, (c) Kontrolle durch Parlament und Rat, (d) Advice von EFRAG, (e) Standard vom IASB, (f) Verordnungsentwurf der Kommission.</p><p class="sol"><strong>Lösung:</strong> <strong>(e) → (d) → (f) → (a) → (c) → (b)</strong>: IASB, EFRAG, Kommission (Entwurf), ARC, Parlament/Rat, Kommission (Veröffentlichung).</p></div>
+
+</section><section class="chapter" id="kap03">
+
+<h2>03 · Elementare Items &amp; Vonovia (IAS 40)</h2>
+
+<h3>Einordnung Rahmenkonzept</h3>
+<ul>
+<li>Rahmenkonzept (Conceptual Framework) = „Verfassung“ der IFRS; kein Standard, geht keinem Standard vor</li>
+<li>Ziel des Abschlusses: Entscheidungsnützlichkeit (decision usefulness) für Investoren/Kreditgeber – Information, nicht Ausschüttungsbemessung</li>
+<li>8 Themen: Ziel – qualitative Merkmale – Abschluss/berichtendes Unternehmen – Elemente – Ansatz/Ausbuchung – Bewertung – Ausweis/Angaben – Kapitalerhaltung</li>
+<li><span class="rec">Folien nutzen das alte Rahmenkonzept (1989/2010, Absatznummern CF 4.x); aktuell gilt die Fassung März 2018. 2018: Vermögenswert = „present economic resource controlled by the entity as a result of past events“ („expected“ entfallen). Für die Klausur gilt die Folienformulierung. <a href="https://www.iasplus.com/en/news/2018/03/cf" target="_blank">IAS Plus</a></span></li>
+</ul>
+
+<h3>Elementare Items (Elemente des Abschlusses)</h3>
+<ul>
+<li><strong>Vermögenswert (asset):</strong> Ressource in Verfügungsmacht des Unternehmens, aus Ereignis der Vergangenheit, erwarteter künftiger Nutzenzufluss</li>
+<li><strong>Schuld (liability):</strong> gegenwärtige Verpflichtung aus Ereignis der Vergangenheit, Erfüllung führt erwartungsgemäß zu Ressourcenabfluss</li>
+<li><strong>Eigenkapital (equity):</strong> Residuum = Vermögenswerte − Schulden (wird nicht eigenständig bewertet)</li>
+<li><strong>Ertrag (income):</strong> Nutzenzunahme der Periode (Zufluss/Erhöhung Vermögenswerte oder Abnahme Schulden) → EK steigt, nicht durch Einlage der Eigner</li>
+<li><strong>Aufwand (expense):</strong> Nutzenabnahme der Periode → EK sinkt, nicht durch Ausschüttung an Eigner</li>
+<li>Bilanz = Bestand zum Stichtag (Vermögenswerte, Schulden, EK); GuV = Veränderung im Zeitraum (Erträge, Aufwendungen)</li>
+<li>Ansatz (recognition): Definition ist notwendig, nicht hinreichend; zusätzlich wahrscheinlicher Nutzenzu-/abfluss und verlässliche Bewertbarkeit; Wahlrechte/Vorsicht können Ansatz verhindern</li>
+</ul>
+<div class="formel">EK = Vermögenswerte − Schulden<br>ΔEK = Gesamtergebnis (Erträge − Aufwendungen) + Einlagen − Ausschüttungen</div>
+<div class="merke"><strong>Merke:</strong> Kapitaleinlage ≠ Ertrag, Dividende ≠ Aufwand (beides ändert das EK, aber nicht die Leistung).</div>
+
+<h3>Zusammenhänge der Abschlussbestandteile</h3>
+<ul>
+<li>Vollständiger Abschluss (IAS 1.10): Bilanz (Statement of Financial Position), Gesamtergebnisrechnung (Gewinn/Verlust + OCI), Eigenkapitalveränderungsrechnung (EKVR), Kapitalflussrechnung (KFR), Anhang (Notes)</li>
+<li>Bilanzgliederung: Vermögenswerte und Schulden je kurz- und langfristig; EK nicht weiter nach Fristigkeit</li>
+<li>Verknüpfung: GuV → EKVR → Bilanz (Erfolg fließt ins EK); KFR-Endbestand = Liquide Mittel in der Bilanz</li>
+<li>Beispiel: EK 500 + Einlage 100 − Dividende 40 + Gesamtergebnis (80 − 10) = 630</li>
+<li><span class="rec">IFRS 18 ersetzt IAS 1 für Berichtsperioden ab 1.1.2027; der Verweis IAS 1.10 ist nur für Abschlüsse bis 2026 der Endstand. <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements.html" target="_blank">IFRS Foundation</a></span></li>
+</ul>
+<div class="formel">LM Ende = LM Anfang + Einzahlungen − Auszahlungen<br>EK Ende = EK Anfang + Einlagen − Ausschüttungen ± Gesamtergebnis<br>Gesamtergebnis = Gewinn/Verlust ± sonstiges Ergebnis (OCI)</div>
+
+<h3>Wertkonzeption (Kurzinfo)</h3>
+<ul>
+<li>Familie „Kosten“: Anschaffungs-/Herstellungskosten (historical cost; fest, ggf. − Abschreibung); Tageswert (current cost; heutige Wiederbeschaffung)</li>
+<li>Familie „Fair Value“: Veräußerungswert (realisable value; Verkaufserlös heute); Barwert (present value; abgezinste künftige Zahlungen)</li>
+<li>Kein einheitliches Konzept: je Posten/Standard anderes Konzept → Beispiel IAS-40-Wahlrecht</li>
+<li><span class="rec">Fair Value (IFRS 13) = Exit Price am Stichtag im geordneten Geschäftsvorfall zwischen Marktteilnehmern. Level 1: Preise aktiver Märkte; Level 2: beobachtbare Inputs; Level 3: nicht beobachtbar (z. B. DCF-Immobilienportfolio; Einstufung bei Vonovia nicht verifiziert). <a href="https://www.iasplus.com/standard/ifrs13.htm" target="_blank">IAS Plus IFRS 13</a></span></li>
+</ul>
+
+<h3>IAS 40 Investment Property: Wahlrecht</h3>
+<ul>
+<li>Investment Property = Immobilie zur Mieterzielung oder Wertsteigerung, nicht zur Eigennutzung</li>
+<li>IAS 40.30: Wahl <em>einmal</em>, anzuwenden auf <em>alle</em> Investment Properties (kein Cherry Picking)</li>
+</ul>
+<table>
+<thead><tr><th></th><th>Fair Value Model (40.33–55)</th><th>Cost Model (40.56)</th></tr></thead>
+<tbody>
+<tr><td>Zugang</td><td>Anschaffungskosten</td><td>Anschaffungskosten</td></tr>
+<tr><td>Folgebewertung</td><td>Fair Value je Stichtag</td><td>AK − planm. Abschreibung − Wertminderung (IAS 16)</td></tr>
+<tr><td>Planm. Abschreibung</td><td>nein</td><td>ja (Gebäude, Grundstücke nicht)</td></tr>
+<tr><td>Wertänderung</td><td>erfolgswirksam in GuV, auch unrealisiert</td><td>nur außerplanmäßig (Impairment)</td></tr>
+<tr><td>Bilanzwert / EK</td><td>marktnah, steigt/fällt mit Markt</td><td>sinkt über Abschreibung, stille Reserven</td></tr>
+<tr><td>Ergebnis-Volatilität</td><td>hoch</td><td>niedrig</td></tr>
+</tbody>
+</table>
+<ul>
+<li>VIB Vermögen AG: 2022 Wechsel Fair Value (IAS 40.33) → Cost Model (IAS 40.56), Vorjahre rückwirkend angepasst; Gebäude linear, Grundstücke nicht abgeschrieben</li>
+<li><span class="rec">Cost Model: Fair Values zusätzlich im Anhang angeben. Wechsel FV → Cost nach IAS 8 „höchst unwahrscheinlich“ zu rechtfertigen; VIB daher Ausnahmefall (Begründung nicht verifiziert). <a href="https://www.iasplus.com/standard/ias40.htm" target="_blank">IAS Plus IAS 40</a></span></li>
+</ul>
+
+<h3>Vonovia: Wirkung des Fair-Value-Modells</h3>
+<ul>
+<li>Größter dt. Wohnungsvermieter, bilanziert Investment Properties grundsätzlich zum Fair Value (eigene Bewertungsabteilung; Pflegeimmobilien: unabhängige Sachverständige, DCF); Änderungen erfolgswirksam in der GuV</li>
+<li>Neubau (Development to hold): erstmals mit Fertigstellung zum Fair Value</li>
+<li>Hintergrund: Preise für Wohnungen (GREIX, inflationsbereinigt) fallen von Höchststand 2022 bis Q1 2023 abrupt; Zinsen steigen</li>
+</ul>
+<table>
+<thead><tr><th>Mio. €</th><th>2022 (angep.)</th><th>2023</th></tr></thead>
+<tbody>
+<tr><td>Umsatzerlöse Immobilienbewirtschaftung</td><td>4.894,5</td><td>4.874,5</td></tr>
+<tr><td>Ergebnis Bewertung Investment Properties</td><td>−1.177,6</td><td>−10.651,2</td></tr>
+<tr><td>Abschreibungen und Wertminderungen</td><td>−1.180,2</td><td>−410,8</td></tr>
+<tr><td>Zinsaufwendungen</td><td>−366,9</td><td>−810,2</td></tr>
+<tr><td>Ergebnis vor Steuern</td><td>−604,6</td><td>−9.185,2</td></tr>
+<tr><td>Ertragsteuern</td><td>29,8</td><td>2.577,1</td></tr>
+<tr><td>Periodenergebnis</td><td>−669,4</td><td>−6.756,2</td></tr>
+<tr><td>Investment Properties (31.12.)</td><td>92.300,1</td><td>81.120,3</td></tr>
+<tr><td>Eigenkapital (31.12.)</td><td>34.438,8</td><td>29.944,6</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Operatives Geschäft stabil (Umsatz −0,4 %); Bewertungsverlust ≈ 9× Vorjahr erklärt fast den ganzen Sprung des Periodenergebnisses</li>
+<li>Ohne Bewertungsergebnis (vereinfacht, ohne Steuer): 2023 +3.895,0; 2022 +508,2</li>
+<li>Investment Properties −11.179,8 (−12,1 %); Bewertungsergebnis erklärt 95,3 %; Verlust = 11,5 % des Anfangsbestands; EK −4.494,2 (−13,0 %)</li>
+<li>Abschreibungen niedrig, da Investment Properties im FV-Modell nicht planmäßig abgeschrieben werden</li>
+<li>Zinsaufwand ×2,2: trifft doppelt (Finanzierungskosten + niedrigere Werte durch höhere Diskontsätze)</li>
+<li>Steuerertrag trotz Verlust: vermutlich Abbau latenter Steuerschulden (eigene Einordnung)</li>
+<li><span class="rec">Überleitungstabelle im Geschäftsbericht 2024 zeigt Fair-Value-Anpassung 2023 von −10.844,2 statt −10.651,2 (Differenz ≈ 193 Mio. € ungeklärt); für die Klausur zählt die GuV-Zahl. <a href="https://report.vonovia.com/2024/q4/en?p=1129" target="_blank">Vonovia GB 2024</a></span></li>
+</ul>
+<div class="merke"><strong>Merke:</strong> Im FV-Modell schlagen Marktwertänderungen direkt auf Periodenergebnis und EK durch, auch ohne Cash (Liquide Mittel unverändert). Cost-Model-Bilanzierer zeigen den Wertverlust zunächst nicht.</div>
+
+<h3>Übungen</h3>
+
+<div class="exercise"><p><strong>Übung 03.1 – Ziele von IFRS:</strong> Welche Ziele werden mit der Einführung von IFRS verfolgt?</p><p class="sol"><strong>Lösung:</strong> (1) Weltweite Harmonisierung der Rechnungslegung. (2) Konvergenz nationaler mit internationalen Regeln → Vergleichbarkeit auf internationalen Kapitalmärkten. (3) Konvergenz interner und externer Rechnungslegung durch Standards im Interesse der Öffentlichkeit.</p></div>
+
+<div class="exercise"><p><strong>Übung 03.2 – Rechnungslegungssystem:</strong> Die Accounting Rocks AG (München) hat mehrere Töchter, die Mutter ist nicht kapitalmarktorientiert. HGB oder IFRS für den Konzernabschluss?</p><p class="sol"><strong>Lösung:</strong> Mutter → Konzernabschlusspflicht (§ 290 HGB). Nicht kapitalmarktorientiert → keine IFRS-Pflicht (§ 315e Abs. 1, 2 HGB). Wahlrecht nach § 315e Abs. 3 HGB: HGB und/oder IFRS (befreiend). <strong>Wahlrecht; IFRS nur freiwillig.</strong></p></div>
+
+<div class="exercise"><p><strong>Übung 03.3 – Cost vs. Fair Value Model:</strong> Kauf 1.1.01: Mietshaus 10.000 (Grundstück 2.000, Gebäude 8.000, 40 Jahre linear). Miete 600 p. a., Kosten 150 p. a. (ohne Abschreibung). Fair Value 31.12.: 01: 10.900; 02: 10.300; 03: 10.600. Buchwerte und Ergebnis vor Steuern je Modell? Differenz der kumulierten Ergebnisse?</p><p class="sol"><strong>Lösung:</strong> Abschreibung 8.000/40 = 200. Cost: Buchwert 9.800 / 9.600 / 9.400; Ergebnis 600 − 150 − 200 = <strong>250</strong> je Jahr. FV: Buchwert 10.900 / 10.300 / 10.600; Ergebnis 450 + ΔFV (+900/−600/+300) = <strong>1.350 / −150 / 750</strong>. Kumuliert 1.950 vs. 750 → Differenz <strong>1.200</strong> = 10.600 − 9.400 (stille Reserven im Cost Model); FV-Modell volatiler.</p></div>
+
+</section><section class="chapter" id="kap04">
+
+<h2>04 · Bilanz &amp; GuV lesen</h2>
+
+<h3>Konzern- vs. Einzelabschluss (Kurzüberblick)</h3>
+<ul>
+<li>Konzernabschluss (Consolidated Financial Statements) = Mutter + Töchter als <em>eine</em> wirtschaftliche Einheit; konzerninterne Beziehungen werden eliminiert (nichts doppelt zählen)</li>
+<li>Konzernabschluss kapitalmarktorientiert → IFRS-<strong>Pflicht</strong>; nicht kapitalmarktorientiert → IFRS-<strong>Wahlrecht</strong> (§ 315a HGB n.F. laut Folie)</li>
+<li>Einzelabschluss in Deutschland weiterhin HGB (Mitgliedstaatenwahlrecht der EU-VO)</li>
+<li>Konzernabschluss = aggregiertes Bild (Vorteil: Gesamtbild; Nachteil: Details der Töchter fehlen → Einzelabschlüsse bleiben relevant)</li>
+<li><span class="rec">Folie nennt „§ 315a HGB n.F.“; die Vorschrift ist seit BilRUG als § 315e HGB nummeriert (eigenes Fachwissen, nicht abgerufen).</span></li>
+</ul>
+
+<h3>Abschlussbestandteile</h3>
+<ul>
+<li>Bilanz (Statement of Financial Position) = Stichtag („Foto“)</li>
+<li>Gesamtergebnisrechnung/GuV (Statement of Comprehensive Income) = Zeitraum</li>
+<li>Eigenkapitalveränderungsrechnung, Kapitalflussrechnung (→ Kap. 05), Anhang (Notes)</li>
+<li>Segmentberichterstattung nur für kapitalmarktorientierte Unternehmen</li>
+</ul>
+
+<h3>Bilanz nach IAS 1</h3>
+<ul>
+<li>IAS 1.54: <strong>Mindestposten</strong> „on the face“, kein starres Schema, keine feste Reihenfolge; Übernahme der HGB-Gliederung nicht möglich</li>
+<li>Aktiva: immaterielle Vermögenswerte, biologische Vermögenswerte (IAS 41), Sachanlagen, als Finanzinvestition gehaltene Immobilien, finanzielle Vermögenswerte, at equity bewertete Beteiligungen, Vorräte, Forderungen L+L und sonstige, Steuererstattungsansprüche, Zahlungsmittel, zur Veräußerung gehaltene Vermögenswerte (Assets held for sale)</li>
+<li>Passiva: gezeichnetes Kapital und Rücklagen, nicht beherrschende Anteile (NCI, früher Minderheiten), Rückstellungen, Steuerschulden, finanzielle Verbindlichkeiten, Verbindlichkeiten L+L, Schulden zur Veräußerung gehaltener Gruppen</li>
+<li>Bilanzgleichung: Aktiva = Passiva (Vermögen = Eigenkapital + Schulden)</li>
+<li><span class="rec">Folienliste ist eine Auswahl: IAS 1.54 verlangt zusätzlich latente Steueransprüche/-schulden sowie getrennten Ausweis des EK der Mutter-Eigentümer vs. NCI (eigenes Fachwissen, Volltext nicht abgerufen).</span></li>
+</ul>
+
+<h3>Kurz- vs. langfristig (current / non-current)</h3>
+<ul>
+<li>Grundsatz: Vermögenswerte und Schulden in kurz- und langfristigen Teil gliedern; Ausnahme (selten, z. B. Banken): Gliederung nach Liquidität</li>
+<li><strong>Vermögenswert kurzfristig</strong>, wenn mind. eines: Realisation/Verkauf/Verbrauch im normalen Geschäftszyklus (Operating Cycle); primär zu Handelszwecken gehalten; Realisation innerhalb 12 Monate nach Stichtag; Zahlungsmittel/-äquivalente. Sonst langfristig</li>
+<li><strong>Schuld kurzfristig</strong>, wenn mind. eines: Tilgung im gewöhnlichen Geschäftszyklus; primär zu Handelszwecken; fällig innerhalb 12 Monate nach Stichtag; <em>kein Recht</em>, Erfüllung um mind. 12 Monate zu verschieben</li>
+<li>Operating Cycle = Einkauf → Produktion → Verkauf → Zahlungseingang; kann &gt; 12 Monate dauern (Werft: Schiff im Bau trotzdem kurzfristig)</li>
+<li>Folie: Fälligkeitsverschiebung nach dem Stichtag (vor Veröffentlichung) ändert nichts → Einstufung am Stichtag zählt, Verlängerung nur im Anhang</li>
+<li>Tilgungsdarlehen wird aufgeteilt: Raten der nächsten 12 Monate kurzfristig, Rest langfristig</li>
+<li><span class="rec">IAS-1-Änderung, gültig ab 1.1.2024 (EU-übernommen): maßgeblich ist das am Stichtag bestehende Recht zur Verschiebung, Erwartung des Managements irrelevant; Covenants nur relevant, wenn am/vor dem Stichtag einzuhalten (sonst nur Anhangangaben). <a href="https://kpmg.com/de/de/home/themen/2024/08/bilanzausweis-von-verbindlichkeiten.html" target="_blank">KPMG</a></span></li>
+</ul>
+
+<h3>Gesamtergebnisrechnung</h3>
+<div class="formel">Gesamtergebnis = Gewinn oder Verlust (GuV) + sonstiges Ergebnis (OCI)</div>
+<ul>
+<li>GuV: „normale“ Erträge und Aufwendungen; OCI (Other Comprehensive Income): Wertänderungen, die direkt im Eigenkapital erfasst werden (nicht über die GuV)</li>
+<li>IAS 1.81A: drei Summen zeigen: Gewinn/Verlust, sonstiges Ergebnis insgesamt, Gesamtergebnis</li>
+<li>Darstellung in <em>einer</em> Aufstellung (GuV-Teil + OCI-Teil) oder in <em>zwei</em> (separate GuV + Überleitung zum Gesamtergebnis, beginnend mit dem Gewinn)</li>
+<li>Wesentliche Einzelposten (z. B. außerplanmäßige Abschreibung, Veräußerung von Finanzanlagen) in GuV oder Anhang angeben</li>
+<li>Ergebnis je Aktie (EPS, IAS 33) grundsätzlich in der Gesamtergebnisrechnung auszuweisen</li>
+</ul>
+<div class="formel">EPS (unverwässert) = Ergebnis der Stammaktionäre der Mutter / gewichtete Ø Anzahl Stammaktien</div>
+<ul>
+<li>Zähler: ohne Anteil nicht beherrschender Gesellschafter; hoch = viel Gewinn je Aktie (nur bei ähnlicher Aktienzahl direkt vergleichbar)</li>
+<li><span class="rec">OCI-Gruppen: später in GuV umgegliedert (Recycling): Währungsumrechnung (IAS 21), effektiver Teil Cashflow-Hedges. Nie umgegliedert: Pensions-Neubewertungen (IAS 19), Neubewertungsrücklage (IAS 16), FVOCI-Eigenkapitalinstrumente (IFRS 9). Cashflow-Hedge-Zuordnung: eigenes Fachwissen. <a href="https://accaglobal.com/an/en/student/exam-support-resources/professional-exams-study-resources/strategic-business-reporting/technical-articles/profit-loss-oci.html" target="_blank">ACCA</a></span></li>
+</ul>
+
+<h3>Struktur der GuV-Staffel (Folie, Funktionsgliederung)</h3>
+<ul>
+<li>Revenues − Cost of Goods Sold = <strong>Gross Profit</strong> (Bruttogewinn)</li>
+<li>− Selling − Administrative ± Other Income/Expense = <strong>Income from Operations</strong> (Betriebsergebnis)</li>
+<li>− Financing costs = <strong>Income before Income Tax</strong> (Ergebnis vor Ertragsteuern)</li>
+<li>− Income Tax = <strong>Income from Continuing Operations</strong></li>
+<li>± Discontinued Operations = <strong>Net Income</strong> (Periodenergebnis)</li>
+<li>Darunter: Anteil nicht beherrschender Anteile (NCI), dann EPS</li>
+<li>NCI-Zeile = Verteilung des Periodenergebnisses auf Mutter und Fremdgesellschafter, kein Aufwand</li>
+</ul>
+
+<h3>GKV vs. UKV (IAS 1.102 / 1.103)</h3>
+<table>
+<thead><tr><th></th><th>GKV (Nature of Expense)</th><th>UKV (Function of Expense)</th></tr></thead>
+<tbody>
+<tr><td>Gliederung</td><td>nach <em>Art</em>: Material, Personal, Abschreibungen, andere</td><td>nach <em>Funktion</em>: Umsatzkosten, Vertrieb, Verwaltung</td></tr>
+<tr><td>Besonderheit</td><td>Bestandsveränderung Fertige/Unfertige nötig (Mehrung = Ertrag)</td><td>Bruttogewinn sichtbar; keine Bestandsveränderung</td></tr>
+<tr><td>Anhang</td><td>–</td><td>Abschreibungen und Personalaufwand nach Art</td></tr>
+</tbody>
+</table>
+<div class="merke"><strong>Merke:</strong> GKV und UKV führen zum <em>selben</em> Gewinn vor Steuern. Bilanz: Mindestposten (IAS 1.54), kurz-/langfristig; GuV: Gewinn + OCI = Gesamtergebnis.</div>
+<ul>
+<li><span class="rec">IFRS 18 ersetzt IAS 1 für Geschäftsjahre ab 1.1.2027; EU-Übernahme per VO (EU) 2026/338 (13.2.2026). GuV-Kategorien: Betrieb, Investition, Finanzierung, Ertragsteuern, aufgegebene Bereiche; Pflicht-Zwischensummen: Betriebsergebnis und Ergebnis vor Finanzierung und Ertragsteuern; Management-defined performance measures (MPMs) im Anhang. Höhe von Gewinn und OCI unverändert. <a href="https://www.drsc.de/en/news/eu-adoption-of-ifrs-18-presentation-and-disclosure-in-financial-statements/" target="_blank">DRSC</a></span></li>
+</ul>
+
+<h3>Übungen</h3>
+
+<div class="exercise"><p><strong>Übung 04.1 – Kurz- oder langfristig (Stichtag 31.12.2026):</strong> Ordne zu und nenne Vermögenswert/Schuld: a) Fertigerzeugnisse zum Verkauf, b) Maschinen in der Produktion, c) Festgeld, fällig 31.10.2027 (frei verfügbar), d) Bankdarlehen, endfällig 30.06.2030, e) Anleihe, endfällig 31.05.2027, f) als Finanzinvestition gehaltene Immobilie.</p><p class="sol"><strong>Lösung:</strong> a) <strong>kurzfristig</strong>, Vermögenswert (Geschäftszyklus). b) <strong>langfristig</strong>, Vermögenswert. c) <strong>kurzfristig</strong>, Vermögenswert (10 Monate &lt; 12). d) <strong>langfristig</strong>, Schuld (42 Monate). e) <strong>kurzfristig</strong>, Schuld (5 Monate). f) <strong>langfristig</strong>, Vermögenswert (Anlagezweck).</p></div>
+
+<div class="exercise"><p><strong>Übung 04.2 – Vom GKV zum UKV (Mio. €):</strong> GKV: Umsatz 1.000; Bestandsmehrung 50; sonstige Erträge 20; Material 400; Personal 250; Abschreibungen 80; andere Aufwendungen 90. Funktionsverteilung (Produktion / Vertrieb / Verwaltung / nicht zuordenbar): Material 400/0/0/0; Personal 150/60/40/0; Abschreibungen 50/10/20/0; andere 30/25/20/15. Berechne den Gewinn vor Steuern im GKV und UKV inkl. Bruttogewinn.</p><p class="sol"><strong>Lösung:</strong> GKV: 1.000 + 50 + 20 − (400 + 250 + 80 + 90) = <strong>250</strong>. UKV: Herstellkosten 400 + 150 + 50 + 30 = 630; Umsatzkosten 630 − 50 = 580; Bruttogewinn 1.000 − 580 = <strong>420</strong>. Vertrieb 95, Verwaltung 80, andere 15, sonstige Erträge +20: 420 + 20 − 95 − 80 − 15 = <strong>250</strong> (identisch). Anhang: Personal 250, Abschreibungen 80.</p></div>
+
+<div class="exercise"><p><strong>Übung 04.3 – Gesamtergebnis und EPS (Mio. €):</strong> Periodenergebnis 300, davon NCI 60. OCI-Posten: Währungsumrechnung +40, Pensionsneubewertung −25, Cashflow-Hedge +10, FVOCI-Eigenkapitalinstrument +15; vom OCI entfallen 10 auf NCI. 100 Mio. Aktien im Umlauf. Berechne OCI, Gesamtergebnis, Gesamtergebnis der Mutter-Aktionäre und unverwässertes EPS.</p><p class="sol"><strong>Lösung:</strong> OCI = 40 − 25 + 10 + 15 = <strong>40</strong>; Gesamtergebnis = 300 + 40 = <strong>340</strong>. Mutter: (300 − 60) + (40 − 10) = 240 + 30 = <strong>270</strong>. EPS = 240 / 100 = <strong>2,40 €</strong> (nur Periodenergebnis der Mutter, ohne OCI).</p></div>
+
+</section><section class="chapter" id="kap05">
+
+<h2>05 · Cashflow-Rechnung &amp; Segmentbericht</h2>
+
+<h3>1. Kapitalflussrechnung (Statement of Cash Flows) – IAS 7</h3>
+<ul>
+<li>Zweck: beurteilen, ob das Unternehmen Zahlungsmittel und -äquivalente <strong>erwirtschaftet</strong> und wofür es sie <strong>verwendet</strong>.</li>
+<li>Gewinn (Periodenprinzip) ≠ Zahlungsfähigkeit: hoher Gewinn bei steigenden Forderungen/Lager → Pleite möglich; Verlust durch Abschreibungen → trotzdem liquide.</li>
+<li>Pflicht im IFRS-Einzel- <em>und</em> Konzernabschluss (Segmentbericht dagegen nur kapitalmarktorientiert).</li>
+<li>Direkte und indirekte Methode zulässig → <strong>gleiches Ergebnis</strong>, nur Herleitung des operativen CF verschieden.</li>
+<li><strong>Finanzmittelfonds</strong> (Cash and Cash Equivalents) = Zahlungsmittel (Kasse, Sichtguthaben) + Zahlungsmitteläquivalente (Finanzinvestitionen, Laufzeit i. d. R. ≤ 3 Monate).</li>
+<li><span class="rec">Präzisierung: Maßgeblich ist die Laufzeit bei <em>Erwerb</em> (Folie: „Restlaufzeit“ ungenau); zusätzlich kurzfristig, hochliquide, geringes Wertschwankungsrisiko; Aktien meist nicht. <a href="https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2021/issued/ias7.html" target="_blank">IAS 7</a></span></li>
+</ul>
+
+<h3>2. Struktur und Methoden</h3>
+<ul>
+<li>Drei Bereiche („B-I-F“):
+  <ul>
+  <li><strong>Betrieblich</strong> (Operating): Kerngeschäft (Kunden, Lieferanten, Personal, Steuern); dauerhaft positiv.</li>
+  <li><strong>Investition</strong> (Investing): Kauf/Verkauf langfristiger Vermögenswerte (Sachanlagen, Immaterielles, Beteiligungen); meist negativ.</li>
+  <li><strong>Finanzierung</strong> (Financing): Kredite, Tilgung, Kapitalerhöhung, Aktienrückkauf, Dividenden.</li>
+  </ul>
+</li>
+</ul>
+<div class="formel">Fonds Ende = Fonds Anfang + CF operativ + CF Investition + CF Finanzierung ± Wechselkurseffekte</div>
+<div class="merke"><strong>Merke:</strong> Der Endbestand muss immer mit „Zahlungsmittel und -äquivalente“ in der Bilanz übereinstimmen (wichtigste Kontrolle).</div>
+<ul>
+<li><strong>Indirekte Methode</strong> (Start: Net income):
+  <ul>
+  <li>+ nicht zahlungswirksame Aufwendungen (Abschreibungen, Impairments, Rückstellungszunahme), − nicht zahlungswirksame Erträge (Zuschreibungen)</li>
+  <li>Ergebnisse aus Investition/Finanzierung herausrechnen (Gewinn aus Anlagenverkauf −, Verlust +; Erlös gehört in Investitions-CF)</li>
+  <li>Working Capital: Forderungen/Vorräte ↑ → Abzug; Verbindlichkeiten LuL ↑ → Zuschlag</li>
+  </ul>
+</li>
+<li><strong>Direkte Methode:</strong> Brutto-Ein-/Auszahlungen (anschaulicher, aufwendiger; Praxis: meist indirekt). Bsp.: Umsatz 1.000, Forderungen +30 → Einzahlungen 970.</li>
+<li>Beispiel (Mio. €): 100 + 40 + 10 − 5 − 30 + 10 + 20 = <strong>145</strong> operativ; Investition −120 + 25 − 15 = <strong>−110</strong>; Finanzierung +60 − 20 − 30 = <strong>+10</strong>; Summe <strong>45</strong>; Anfang 80, Wechselkurs −3 → Ende <strong>122</strong>.</li>
+</ul>
+<div class="formel">Free Cash Flow (einfach) = CF betrieblich − Auszahlungen für Sachanlagen/Immaterielles</div>
+<ul>
+<li>FCF hoch = Spielraum für Zinsen, Tilgung, Dividenden, Zukäufe; negativ = Außenfinanzierung nötig (in Wachstumsphase evtl. gewollt). Beispiel: 145 − 120 = 25.</li>
+<li><span class="rec">Bis Ende 2026 Wahlrechte (IAS 7.31–34): gezahlte Zinsen/Dividenden operativ <em>oder</em> Finanzierung; erhaltene operativ <em>oder</em> Investition → Cashflows schlecht vergleichbar. Folie erwähnt das nicht.</span></li>
+<li><span class="rec">IFRS 18 (ab 1.1.2027): Startpunkt der indirekten Methode = „operating profit or loss“ statt Net income; Zins-/Dividenden-Wahlrechte entfallen weitgehend (Banken Sonderregeln); EU-Endorsement nicht eindeutig geklärt. <a href="https://kpmg.com/us/en/articles/2026/ifrs-18-changes-statement-cash-flows.html" target="_blank">KPMG</a></span></li>
+</ul>
+
+<h3>3. Segmentberichterstattung (Segment Reporting) – IFRS 8</h3>
+<ul>
+<li>Zweck: zeigt, <strong>wo im Konzern Umsatz, Gewinn, Vermögen und Cash entstehen</strong>; konsolidierter Abschluss verdeckt gute/schlechte Bereiche.</li>
+<li>Anwendung: nur <strong>kapitalmarktorientierte</strong> Unternehmen. Segment = isolierbare Untereinheit (Produktgruppe, Geschäftszweig, Region …).</li>
+<li><strong>Management Approach:</strong> Segmente folgen der <em>internen</em> Organisations- und Berichtsstruktur → entscheidungsnützlich; Folie: Ausnahme bei Überschreiten quantitativer Schwellen (10 %-Regel, IFRS 8.13).</li>
+<li>Vorteil: Zahlen = interne Steuerungszahlen, leicht erstellbar. Nachteil: Abgrenzung kann sich ändern, geringere Vergleichbarkeit zwischen Firmen.</li>
+<li><span class="rec">Sauberer: (1) Management Approach grenzt die <em>Geschäftssegmente</em> ab (CODM = oberster Entscheidungsträger); (2) erst die Schwellen bestimmen die <em>berichtspflichtigen</em> Segmente. Berichtspflichtig, wenn ≥ 10 % von Umsatz (extern + intern), absolutem Ergebnis (größerer Betrag aus Gewinn-/Verlustsumme) <em>oder</em> Vermögen; berichtspflichtige Segmente müssen ≥ 75 % der Außenumsätze abdecken; Rest = „alle sonstigen Segmente“; Überleitung (Reconciliation) auf Konzernzahlen. <a href="https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs8.html" target="_blank">IFRS 8</a></span></li>
+</ul>
+<div class="formel">Segmentmarge = Segmentergebnis (z. B. EBIT/EBITDA vor Sondereinflüssen) / Segmentumsatz</div>
+<div class="merke"><strong>Merke:</strong> Management Approach = „So wie intern gesteuert, so wird extern berichtet.“ Segmentsummen sind auf den Konzern überzuleiten.</div>
+
+<h3>4. Case Study Bayer AG 2024</h3>
+<ul>
+<li>Segmente: <strong>Crop Science</strong>, <strong>Pharmaceuticals</strong>, <strong>Consumer Health</strong> (+ Enabling Functions/Konsolidierung zur Überleitung).</li>
+<li>Konzern (Mio. €): Umsatz 46.606 (2023: 47.637, −2,2 %); EBIT −71; Finanzergebnis −2.263; Ergebnis nach Steuern <strong>−2.546</strong> (2023: −2.942); sonstige betriebliche Aufwendungen −5.039 (2023: −8.867).</li>
+</ul>
+<table>
+<thead><tr><th>2024 (Mio. €)</th><th>Crop Science</th><th>Pharma</th><th>Consumer Health</th></tr></thead>
+<tbody>
+<tr><td>Außenumsatz</td><td>22.259</td><td>18.131</td><td>5.870</td></tr>
+<tr><td>EBIT (2023)</td><td>−2.756 (−3.486)</td><td>2.790 (3.971)</td><td>1.028 (1.158)</td></tr>
+<tr><td>EBITDA vor Sonderinfl.</td><td>4.325</td><td>4.722</td><td>1.366</td></tr>
+<tr><td>EBITDA-Marge (2023)</td><td>19,4 % (21,7 %)</td><td>26,0 % (28,7 %)</td><td>23,3 % (23,4 %)</td></tr>
+<tr><td>ROCE</td><td>−5,9 %</td><td>10,1 %</td><td>8,0 %</td></tr>
+<tr><td>Operativer CF</td><td>3.197</td><td>3.995</td><td>921</td></tr>
+<tr><td>Wertminderungen</td><td>4.504</td><td>619</td><td>62</td></tr>
+<tr><td>F&amp;E-Quote</td><td>11,7 %</td><td>18,5 %</td><td>4,3 %</td></tr>
+<tr><td>Cash Conversion</td><td>73,9 %</td><td>84,6 %</td><td>67,4 %</td></tr>
+</tbody>
+</table>
+<div class="formel">EBIT-Marge = EBIT / Umsatz gesamt; Cash Conversion = operativer CF / EBITDA vor Sondereinflüssen</div>
+<ul>
+<li>Außenumsatz + Intersegmentumsatz = Segmentumsatz (22.259 + 47 = 22.306); Intersegment wird konsolidiert eliminiert.</li>
+<li><strong>Bestes Segment: Pharma</strong> (höchstes EBIT, höchste EBITDA-Marge, ROCE, operativer CF, einziges mit klarem Wachstum +3,3 %); Consumer Health hat höhere EBIT-Marge (17,5 % vs. 15,4 %), ist aber klein.</li>
+<li><strong>Crop Science:</strong> EBIT-Verlust durch nicht zahlungswirksame Wertminderungen; operativ solide (EBITDA 4.325, operativer CF ↑ von 1.850 auf 3.197); Schwäche: Umsatz −2,0 %, F&amp;E-Kosten ↑.</li>
+<li>Pharma: EBIT ↓ (Herstellungskosten ↑, mehr Wertminderungen); Consumer Health: stabil, hoher Vertriebskostenanteil (40,5 %).</li>
+<li>Konzernverlust = Sonderposten (Wertminderungen, Rechtsstreit) + Zinslast, nicht schwaches operatives Geschäft → EBIT, bereinigte Größen <em>und</em> Cashflow nebeneinander lesen.</li>
+<li>Überleitung: Segmente 46.260 Außenumsatz vs. Konzern 46.606; Segment-EBIT 1.062 vs. Konzern −71 (Differenz: Enabling Functions/Konsolidierung).</li>
+<li><span class="rec">Korrektur Handnotiz (Folie B): Wertminderungen sind keine „Abzahlung“ an Monsanto, sondern nicht zahlungswirksame Goodwill-/Wertkorrekturen (Q3 2024: Goodwill 3.267 Mio. €); Glyphosat-Klagen laufen über Rückstellungen (5,9 Mrd. US$), cash-wirksam erst bei Zahlung. <a href="https://www.bayer.com/sites/default/files/2024-11/bayer-quarterly-statement-q3-2024.pdf" target="_blank">Bayer Q3 2024</a></span></li>
+</ul>
+
+<h3>Übungen</h3>
+
+<div class="exercise"><p><strong>Übung 05.1 – Operativer CF (indirekt):</strong> Jahresüberschuss 80 Mio. €; Abschreibungen 50; Zuschreibung 5; Zunahme Rückstellungen 8; Verlust aus Anlagenverkauf 4; Vorräte +25; Forderungen −15; Verbindlichkeiten LuL +12; sonstige Verbindlichkeiten −6 (jeweils Veränderung). Berechne den operativen Cashflow.</p><p class="sol"><strong>Lösung:</strong> Nicht zahlungswirksam: +50 − 5 + 8; Verlust +4; Working Capital: Vorräte ↑ −25, Forderungen ↓ +15, Verb. LuL ↑ +12, sonstige Verb. ↓ −6. 80 + 50 − 5 + 8 + 4 − 25 + 15 + 12 − 6 = <strong>133 Mio. €</strong>.</p></div>
+
+<div class="exercise"><p><strong>Übung 05.2 – 10 %- und 75 %-Regel:</strong> Segmente A–E, Umsatz gesamt (davon extern) / Ergebnis / Vermögen: A 520 (480) / +80 / 400; B 260 (250) / +30 / 250; C 110 (100) / −22 / 90; D 70 (60) / +6 / 85; E 40 (40) / −4 / 20. Welche sind berichtspflichtig? 75 %-Bedingung erfüllt?</p><p class="sol"><strong>Lösung:</strong> Schwellen: Umsatz 10 % von 1.000 = 100; Ergebnis 10 % von 116 (Gewinnsumme &gt; Verlustsumme 26) = 11,6; Vermögen 10 % von 845 = 84,5. A, B, C über Umsatz; D nur über Vermögen (85 ≥ 84,5); E nirgends → <strong>A, B, C, D berichtspflichtig</strong>. Außenumsatz 890 / 930 = <strong>95,7 % ≥ 75 %</strong> ✓.</p></div>
+
+<div class="exercise"><p><strong>Übung 05.3 – Bayer lesen:</strong> (a) Pharma 2024: EBIT-Marge, F&amp;E-Quote, Cash Conversion (Segmentumsatz 18.169; EBIT 2.790; F&amp;E 3.366; EBITDA vor Sonderinfl. 4.722; operativer CF 3.995). (b) Was erklärt bei Crop Science die Lücke zwischen EBITDA vor Sondereinflüssen (4.325) und EBIT (−2.756)?</p><p class="sol"><strong>Lösung:</strong> (a) 2.790 / 18.169 = <strong>15,4 %</strong>; 3.366 / 18.169 = <strong>18,5 %</strong>; 3.995 / 4.722 = <strong>84,6 %</strong>. (b) Wertminderungen 4.504 (Teil von 6.722 Abschreibungen/Wertminderungen/Wertaufholungen): mindern das EBIT, nicht zahlungswirksam, im EBITDA vor Sondereinflüssen bereinigt.</p></div>
+
+</section><section class="chapter" id="kap06">
+<h2>06 · Abschlussanalyse: Grundlagen</h2>
+
+<h3>Ablauf / Übersicht der Finanzanalyse</h3>
+<ul>
+<li>Ziel: Abschluss (Bilanz, GuV, Kapitalflussrechnung) <em>lesen und beurteilen</em> → aus Bausteinen Kennzahlen bilden (Erfolg, Finanzierung, Zahlungsfähigkeit).</li>
+<li>Zwei Bereiche:
+<ul>
+<li><strong>Profitabilitätsanalyse</strong> (Renditen, Margen, Umsatzkennzahlen) → Ziel: <em>Gewinne erzielen</em> („Verdient das Unternehmen genug?“)</li>
+<li><strong>Analyse finanzieller Stabilität und Liquidität</strong> (Vermögensstruktur, Kapitalstruktur, Cashflow) → Ziel: <em>Einnahmequellen sichern, um künftige Gewinne sicherzustellen</em> („Hält es durch?“)</li>
+</ul></li>
+<li>Profitabel und trotzdem zahlungsunfähig möglich (z. B. Kunden zahlen spät) → beide Bereiche nötig.</li>
+<li><span class="rec">Lehrbuch-Ablauf: Zielsetzung → Daten beschaffen/aufbereiten → Kennzahlen berechnen → vergleichen (Zeit, Branche, Benchmark) → interpretieren, Grenzen beachten (Bilanzpolitik/Wahlrechte, unterschiedliche Standards; <a href="https://www.fernuni-hagen.de/wirtschaftspruefung/download/kurs_42261_bp_ba_begleitheft_2020_web.pdf" target="_blank">FernUni Hagen</a>).</span></li>
+</ul>
+
+<h3>Kategorien von Kennzahlen</h3>
+<ul>
+<li>GuV im Staffelformat: Umsatzerlöse − Umsatzkosten = <strong>Bruttoergebnis</strong> − sonstige Kosten = <strong>Betriebsergebnis</strong> +/− Finanzergebnis +/− Steuern = <strong>Ergebnis nach Steuern</strong> +/− sonstige Steuern = <strong>Jahresüberschuss</strong>.</li>
+<li><strong>Margen:</strong> Ergebnisgröße / Umsatz (innerhalb der GuV).</li>
+<li><strong>Renditen:</strong> Ergebnis / eingesetztes Kapital (GuV → Bilanz; ROA, ROE → Kap. 07).</li>
+<li><strong>Umschlagskennzahlen:</strong> Umsatz bzw. Kosten / Bilanzposition (Bilanz → GuV), z. B. Vorrats-, Forderungsumschlag.</li>
+<li><strong>Vermögensstruktur</strong> (Aktivseite) = leistungswirtschaftliches Risiko; <strong>Kapitalstruktur</strong> (Passivseite) = Verschuldungsgrad/Kreditrisiko, z. B. Eigenkapitalquote.</li>
+<li><strong>Liquiditätskennzahlen:</strong> kurzfristige Mittel vs. kurzfristige Schulden.</li>
+<li><strong>Bestandsgröße</strong> (Stock, Bilanz, Stichtag) vs. <strong>Stromgröße</strong> (Flow, GuV/Kapitalflussrechnung, Zeitraum) → „Achtung beim Vergleich von Bestands- mit Stromgrößen!“
+<ul>
+<li>Nenner oft Durchschnitt aus Anfangs-/Endbestand.</li>
+<li>Quartalswerte nicht direkt mit Jahreswerten vergleichen → annualisieren (Bsp.: 100/2.000 = 5 % Quartals-ROE ≈ 20 % p. a.).</li>
+<li>Margen unkritisch (Zähler und Nenner beide Strom, gleiche Periode).</li>
+</ul></li>
+</ul>
+
+<h3>Vergleichbarkeit von Jahreskennzahlen</h3>
+<ul>
+<li>Eine Kennzahl allein sagt wenig → erst im Vergleich aussagekräftig. Drei Vergleichsarten:</li>
+<li><strong>Zeitvergleich</strong> (Trends; nachhaltig oder Einmaleffekt?)
+<ul>
+<li>Schwierigkeiten: konsistente Definitionen der Variablen (Methodenwechsel, Vorjahresanpassung nach IAS 8) · Veränderungen im Unternehmen/in der Branche (Zukäufe, Verkäufe) · Saisonalität (Q3 mit Q3 vergleichen) · Vergleich schlechter mit noch schlechterer Leistung.</li>
+</ul></li>
+<li><strong>Soll-Ist-Vergleich</strong> (Ist gegen Zielvorgabe, „hurdle rate“ = Mindestrendite, z. B. Kapitalkosten oder Covenant im Kreditvertrag)
+<ul>
+<li>Schwierigkeiten: Zielwerte normativ · geringer Aussagegehalt, wenn sich externe Umstände ändern.</li>
+</ul></li>
+<li><strong>Unternehmensvergleich</strong> (Branchenvergleich, externes Benchmarking)
+<ul>
+<li>Schwierigkeiten: vergleichbare Unternehmen finden (Produktmix, Region, Geschäftsmodell) · Datenverfügbarkeit · Bereinigung bei abweichenden Berechnungen (z. B. Umsatzkosten- vs. Gesamtkostenverfahren, EBIT mit/ohne At-Equity).</li>
+</ul></li>
+<li>Bruttoergebnis/-marge gibt es nur beim Umsatzkostenverfahren; „operatives Ergebnis“ ist nicht einheitlich definiert.</li>
+<li><span class="rec">IFRS 18 ersetzt IAS 1 ab 1.1.2027: einheitlich definiertes Betriebsergebnis, Management-defined Performance Measures im Anhang abzustimmen (<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements" target="_blank">IFRS Foundation</a>).</span></li>
+</ul>
+<div class="merke"><strong>Merke:</strong> Prozentpunkte ≠ Prozent: Marge 16,61 % → 12,76 % = −3,85 Prozentpunkte (relativ −23,2 %). Im Test angeben, was gemeint ist.</div>
+
+<h3>Kennzahlen: Profitabilität (Margen)</h3>
+<ul>
+<li>Alle Margen: Nenner = Umsatzerlöse; Zähler wandert in der GuV nach unten. Aussage: Cent Ergebnis je Euro Umsatz.</li>
+</ul>
+<table>
+<thead><tr><th>Kennzahl</th><th>Formel</th><th>Aussage</th></tr></thead>
+<tbody>
+<tr><td>Bruttomarge (Gross Margin)</td><td>Bruttoergebnis / Umsatzerlöse</td><td>Rest nach direkten Kosten; hoch = Preismacht/günstige Produktion; sinkend = Preis-, Material-, Zolldruck</td></tr>
+<tr><td>Operative Marge (Operating Margin)</td><td>Operatives Ergebnis / Umsatzerlöse</td><td>Kernprofitabilität vor Finanzergebnis und Steuern; Sonderposten verzerren</td></tr>
+<tr><td>EBIT-Marge</td><td>EBIT / Umsatzerlöse</td><td>Ergebnis vor Zinsen und Steuern</td></tr>
+<tr><td>EBITDA-Marge</td><td>EBITDA / Umsatzerlöse (EBITDA = EBIT + Abschreibungen)</td><td>neutral ggü. Abschreibungspolitik/Investitionsintensität; wirkt immer besser als EBIT-Marge</td></tr>
+<tr><td>Nettogewinnmarge (Net Profit Margin)</td><td>Nettogewinn (Ergebnis nach Steuern) / Umsatzerlöse</td><td>Rest nach allen Kosten, Zinsen, Steuern; Zähler wie in Aufgabe genannt, sonst Ergebnis nach Steuern</td></tr>
+</tbody></table>
+<ul>
+<li>EBIT von unten = EBT + Zinsaufwand − Zinsertrag (enthält At-Equity); von oben ≈ operatives Ergebnis → operative Marge ≠ EBIT-Marge → Definition angeben.</li>
+<li>Bsp. Bavaria Motors (Umsatz 10.000; Bruttoergebnis 2.500; operativ 1.300; EBT 1.100; Zinsaufwand 250; Netto 770; Abschreibungen 600): Brutto 25,0 % → operativ 13,0 % → EBIT 13,5 % (1.350) → EBITDA 19,5 % (1.950) → Netto 7,7 %.</li>
+<li>VW Q3/2025 vs. Q3/2024 (angepasst): Bruttomarge 16,61 → 12,76 %, operative Marge 3,61 → −1,62 %, Nettomarge 1,99 → −1,33 % → Umsatz stieg (80.305 vs. 78.478), Gewinn nicht: <strong>Umsatzwachstum ≠ Gewinnwachstum</strong>; Einbruch operativ (sonstiges betriebliches Ergebnis −1.154 Mio. €), nicht in der Finanzierung (Finanzergebnis +935 stützt).</li>
+</ul>
+
+<h3>Kennzahlen: Liquidität</h3>
+<ul>
+<li>Kann das Unternehmen kurzfristige Verpflichtungen (≤ 12 Monate/Geschäftszyklus) bezahlen? Nenner stets kurzfristige Schulden; Zähler wächst: <strong>Cash ≤ Quick ≤ Current</strong>.</li>
+</ul>
+<table>
+<thead><tr><th>Kennzahl</th><th>Formel</th><th>Aussage</th></tr></thead>
+<tbody>
+<tr><td>Cash Ratio (Liquidität 1. Grades)</td><td>Cash (Bank) / kurzfr. Schulden</td><td>strengste; nur Barmittel</td></tr>
+<tr><td>Quick Ratio (Acid Test, Liquidität 2. Grades)</td><td>(Cash + kurzfr. Investitionen + Forderungen) / kurzfr. Schulden</td><td>mittel; ohne Vorräte</td></tr>
+<tr><td>Current Ratio (Liquidität 3. Grades)</td><td>Kurzfr. Vermögenswerte / kurzfr. Schulden</td><td>mildeste; inkl. Vorräte, Sonstiges</td></tr>
+</tbody></table>
+<ul>
+<li>Bsp. Bavaria Motors: Cash 600, kurzfr. Investitionen 300, Forderungen 1.700, kurzfr. Vermögenswerte 4.300, kurzfr. Schulden 4.000 → Cash 0,15; Quick 0,65; Current 1,075.</li>
+<li>Hoch = Sicherheit, aber evtl. gebundenes Kapital/niedrigere Rendite; niedrig = Liquiditätsrisiko (bei schnellem Umschlag, z. B. Handel, normal). Immer Branche und Zeitverlauf; Stichtagsgrößen.</li>
+<li><span class="rec">Faustregeln (nicht normiert, branchenabhängig): Cash 10–30 %, Quick ca. 100 %, Current mind. 120 %, ideal 150–200 % (<a href="https://haufe.de/id/beitrag/liquiditaetsgrade-HI1202615.html" target="_blank">Haufe</a>).</span></li>
+<li>Automobilkonzerne: Finanzdienstleistungsgeschäft prägt die Bilanz → Current Ratio des Gesamtkonzerns nur eingeschränkt aussagekräftig; Bereiche trennen.</li>
+</ul>
+<div class="merke"><strong>Merke:</strong> Steigende Vorräte können die Current Ratio stützen, während Quick und Cash schon fallen → strengere Grade zeigen das wahre Problem.</div>
+
+<h3>Aktuelle Beispiele (Autokrise, Zölle)</h3>
+<ul>
+<li>Zölle = Kosten → GuV: Bruttomarge/operative Marge sinken (oder Preise rauf, Absatz runter); Bilanz: Vorräte, Wertminderungen; Cashflow: Zollzahlungen, mehr Working Capital. Aktienkurs reagiert auf Erwartungen, oft schon auf die Ankündigung.</li>
+<li>VW Q3/2024: Ergebnis nach Steuern 1.576 vs. 4.347 Mio. € (Q3/2023) = −63,7 %; Q3/2025: operatives Ergebnis −1.299, Ergebnis nach Steuern −1.072 Mio. €.</li>
+<li><span class="rec">Zölle zählen nach IAS 2 zu den Anschaffungskosten der Vorräte (nicht verifiziert).</span></li>
+</ul>
+
+<h3>Übungen</h3>
+<div class="exercise"><p><strong>Übung 06.1 – Case Study Zölle:</strong> Welche Auswirkungen haben Zölle bzw. Zollankündigungen auf a) den Jahresabschluss, b) den Aktienkurs? Welche Rolle spielt Wettbewerbsdruck (Tesla, BYD)?</p><p class="sol"><strong>Lösung:</strong> a) GuV: Zoll = Kosten → <strong>Bruttomarge und operative Marge sinken</strong> (oder Preiserhöhung → weniger Absatz); ggf. Wertminderungen/Restrukturierung. Bilanz: Zoll in Anschaffungskosten der Vorräte, höhere Lager, Wertminderungen senken Eigenkapital. Cashflow: Zollauszahlungen, Working Capital steigt. b) Kurs bildet erwartete künftige Gewinne ab → fällt bei Ankündigung, springt bei Senkung (z. B. auf 15 %). Wettbewerb: Preisdruck, geringere Auslastung, höhere Investitionen → verstärkt die Margenzange.</p></div>
+
+<div class="exercise"><p><strong>Übung 06.2 – Unternehmensvergleich:</strong> Hersteller A (Umsatzkostenverfahren): Umsatz 10.000, Kosten der Umsatzerlöse 7.000, Vertrieb/Verwaltung/Sonstiges 2.200 (darin 500 Abschreibungen). Hersteller B (Gesamtkostenverfahren): Umsatz 10.000, Material 4.500, Personal 2.600, Abschreibungen 400, sonstige Aufwendungen 1.700. Berechne Bruttomarge, operative und EBITDA-Marge. Was ist vergleichbar?</p><p class="sol"><strong>Lösung:</strong> A: Bruttoergebnis 3.000 → <strong>30 %</strong>; operativ 3.000 − 2.200 = 800 → <strong>8,0 %</strong>; EBITDA 1.300 → <strong>13,0 %</strong>. B: kein Bruttoergebnis; operativ 10.000 − 9.200 = 800 → <strong>8,0 %</strong>; EBITDA 1.200 → <strong>12,0 %</strong>. Vergleichbar: operative, EBIT-, EBITDA-Marge; Bruttomarge nicht.</p></div>
+
+<div class="exercise"><p><strong>Übung 06.3 – Liquidität:</strong> Nordlicht Motors, Jahr 1 / Jahr 2 (Mio. €): Cash 500 / 300; kurzfr. Investitionen 200 / 100; Forderungen 1.300 / 1.500; Vorräte 1.800 / 2.400; sonstige kurzfr. Vermögenswerte 200 / 200; kurzfr. Schulden 3.000 / 3.600. Berechne die drei Ratios und deute.</p><p class="sol"><strong>Lösung:</strong> Jahr 1: Cash 500/3.000 = <strong>16,7 %</strong>; Quick 2.000/3.000 = <strong>66,7 %</strong>; Current 4.000/3.000 = <strong>133,3 %</strong>. Jahr 2: Cash 300/3.600 = <strong>8,3 %</strong>; Quick 1.900/3.600 = <strong>52,8 %</strong>; Current 4.500/3.600 = <strong>125 %</strong>. Current sinkt kaum, weil Vorräte um 600 stiegen; Quick/Cash zeigen die deutliche Verschlechterung (Quick weit unter 1).</p></div>
+</section><section class="chapter" id="kap07">
+
+<h2>07 · Kennzahlen &amp; Formeln</h2>
+
+<h3>Formelsammlung für den Test</h3>
+<table>
+<thead><tr><th>Kategorie</th><th>Kennzahl</th><th>Formel</th><th>Aussage</th></tr></thead>
+<tbody>
+<tr><td rowspan="5"><strong>Margen</strong></td><td>Bruttomarge (Gross Margin)</td><td>Bruttoergebnis / Umsatz</td><td>Hoch = viel bleibt nach Herstellkosten; Branchenvergleich (Brutto = Umsatz − Umsatzkosten)</td></tr>
+<tr><td>Operative Marge</td><td>Operatives Ergebnis / Umsatz</td><td>Kerngeschäft vor Finanzergebnis/Steuern; Definition unternehmensspezifisch</td></tr>
+<tr><td>EBIT(DA)-Marge</td><td>EBIT(DA) / Umsatz</td><td>EBITDA cash-näher, blendet Investitionsbedarf aus</td></tr>
+<tr><td>EBIT-Marge</td><td>EBIT / Umsatz</td><td>Ertragskraft unabhängig von Finanzierung/Steuern</td></tr>
+<tr><td>Nettogewinnmarge</td><td>Jahresüberschuss / Umsatz</td><td>Was beim Eigentümer ankommt; Einmaleffekte verzerren</td></tr>
+<tr><td rowspan="3"><strong>Liquidität</strong></td><td>Liquidität 3. Grades (Current Ratio)</td><td>Kurzfr. Vermögen / kurzfr. Schulden</td><td>&gt; 1 = Deckung der kurzfr. Schulden; Vorräte nicht sofort liquide</td></tr>
+<tr><td>Liquidität 2. Grades (Quick Ratio)</td><td>(Cash + kurzfr. Investitionen + Forderungen) / kurzfr. Schulden</td><td>Ohne Vorräte, strenger</td></tr>
+<tr><td>Liquidität 1. Grades (Cash Ratio)</td><td>Cash / kurzfr. Schulden</td><td>Strengste Variante; &lt; 1 oft normal</td></tr>
+<tr><td rowspan="3"><strong>Renditen</strong></td><td>Allgemeine Rendite</td><td>Ergebnis / eingesetztes Kapital</td><td>„Verzinsung“; Zähler und Nenner müssen zusammenpassen</td></tr>
+<tr><td>Gesamtkapitalrendite (ROA)</td><td>Jahresüberschuss / Bilanzsumme</td><td>Rendite aller Kapitalgeber; Nenner oft Ø Bilanzsumme</td></tr>
+<tr><td>Eigenkapitalrendite (ROE, EKR)</td><td>Jahresüberschuss / Eigenkapital</td><td>Rendite der Eigentümer; durch FK gehebelt; bei kleinem/negativem EK unbrauchbar; Nenner oft Ø EK</td></tr>
+<tr><td><strong>Leverage</strong></td><td>Leverage-Gleichung</td><td>ROE = ROA + FK/EK × (ROA − i)</td><td>ROA &gt; i → positiver Hebel; ROA &lt; i → negativer Hebel (ROA vor Zinsen!)</td></tr>
+<tr><td rowspan="4"><strong>Verschuldung</strong></td><td>Verschuldungsgrad (Debt-Equity Ratio)</td><td>FK / EK</td><td>Hoch = stark verschuldet; Hebelpotenzial, aber Risiko</td></tr>
+<tr><td>Verschuldungsgrad zum Gesamtkapital = Fremdkapitalquote (Debt-to-Capital)</td><td>FK / (EK + FK)</td><td>FK-Anteil an Bilanzsumme</td></tr>
+<tr><td>Eigenkapitalquote (Equity Ratio)</td><td>EK / (EK + FK)</td><td>Hoch = krisenfest; EKQ + FKQ = 100 %</td></tr>
+<tr><td>Zinslast</td><td>Verschuldung × Zinssatz</td><td>Kurz-/langfristige Verschuldung und Zinsbindung unterscheiden</td></tr>
+<tr><td rowspan="3"><strong>Laufzeiten</strong> (365 Tage, Ø = (Anfang + Ende)/2)</td><td>Debitorenlaufzeit (DSO)</td><td>Ø Forderungen L&amp;L / Umsatz × 365</td><td>Niedrig = Kunden zahlen schnell</td></tr>
+<tr><td>Kreditorenlaufzeit (DPO)</td><td>Ø Verbindlichkeiten L&amp;L / Umsatzkosten × 365</td><td>Hoch = langer Lieferantenkredit; Nenner Umsatzkosten (Folie handschriftlich korrigiert)</td></tr>
+<tr><td>Lagerdauer (DIO)</td><td>Ø Vorräte / Umsatzkosten × 365</td><td>Niedrig = schneller Umschlag; Nenner Umsatzkosten</td></tr>
+<tr><td rowspan="9"><strong>Bewertung (Markt)</strong></td><td>Marktwert EK (Market Cap)</td><td>Aktienpreis × Anzahl Aktien</td><td>Börsenwert des EK</td></tr>
+<tr><td>Buchwert EK</td><td>Eigenkapital laut Bilanz</td><td>Historisch-bilanziell</td></tr>
+<tr><td>Enterprise Value to EBIT</td><td>(Marktwert EK + Schulden − Cash) / EBIT</td><td>Multiple unabhängig von Kapitalstruktur</td></tr>
+<tr><td>Enterprise Value to Sales</td><td>(Marktwert EK + Schulden − Cash) / Umsatz</td><td>Für Firmen ohne stabile Gewinne</td></tr>
+<tr><td>Gewinn je Aktie (EPS)</td><td>Nettogewinn / Anzahl Aktien</td><td>Basis für KGV</td></tr>
+<tr><td>Market-to-Book Ratio</td><td>Marktwert EK / Buchwert EK</td><td>&gt; 1 = Markt bewertet mehr als Bilanz (immaterielle Werte, Wachstum)</td></tr>
+<tr><td>KGV (Price-Earnings, P/E)</td><td>Aktienpreis / Gewinn je Aktie</td><td>Hoch = Wachstumserwartung oder teuer</td></tr>
+<tr><td>Dividendenauszahlungsrate (Payout)</td><td>Dividende je Aktie / Gewinn je Aktie</td><td>Ausgeschütteter Gewinnanteil</td></tr>
+<tr><td>Dividendenrendite (Yield)</td><td>Dividende je Aktie / Aktienpreis</td><td>Laufende „Verzinsung“ durch Dividende</td></tr>
+</tbody></table>
+
+<div class="merke"><strong>Merke:</strong> Gewinn = Stromgröße (GuV), EK/Bilanzsumme = Bestandsgrößen (Stichtag) → deshalb im Nenner oft Durchschnitt; in der Klausur Variante angeben und Formel mitschreiben (Verschuldungsgrad allein meist FK/EK).</div>
+
+<h3>Verschuldung und Zinslast</h3>
+<ul>
+<li>Verschuldungsgrad = FK-Quote / EK-Quote (Beispiel 70 % / 30 % = 2,33)</li>
+<li>Höhere Verschuldung → mehr Gläubigerabhängigkeit, weniger Verlustpuffer, aber potenziell höherer ROE</li>
+<li>Klausurfrage „Steigende Zinsen?“ → Zinsaufwand ↑ → Finanzergebnis/Jahresüberschuss ↓ → ROE, ROA ↓, Hebel schrumpft; Refinanzierung teurer; Anleihe-Marktwerte ↓; Pensionsrückstellungen ↓ (höherer Abzinsungssatz); Stärke abhängig von Verschuldungshöhe und Zinsbindung</li>
+</ul>
+
+<h3>Leverage-Effekt (Hebelwirkung)</h3>
+<ul>
+<li>Mehr FK erhöht den ROE, solange das FK-finanzierte Vermögen mehr verdient als es an Zinsen kostet</li>
+<li>Herleitung: Gewinn vor Zinsen verteilt sich auf EK-Geber und FK-Geber → ROA × Bilanzsumme = ROE × EK + i × FK; Bilanzsumme = EK + FK einsetzen, nach ROE auflösen:</li>
+</ul>
+<div class="formel">ROA·(EK + FK) = ROE·EK + i·FK ⇒ ROE = ROA + (FK/EK) × (ROA − i)</div>
+<ul>
+<li>ROA &gt; i: ROE steigt mit FK/EK (positiv); ROA = i: neutral (ROE = ROA); ROA &lt; i: ROE sinkt unter ROA, ggf. negativ</li>
+<li>Grafik: ROA- und Zins-Linie waagerecht, ROE-Linie startet bei FK/EK = 0 auf ROA, Steigung = ROA − i</li>
+<li>Folienbeispiel (i = 10 %, EK je 80): Fall 1 FK 80, Gewinn 16 → ROE 20 %; Fall 2 FK 240, Gewinn 24 → ROE 30 %</li>
+<li>Risiko: Hebel verstärkt Schwankungen; Zinsen fix, auch im Verlustjahr; Zins steigt real mit Verschuldung; Folie ohne Steuern (mit Steuersatz t: ROE nach Steuern = [ROA + FK/EK × (ROA − i)] × (1 − t))</li>
+</ul>
+<div class="rec"><ul>
+<li>Folienfehler: Die ROA-Werte der Hebel-Folie (10 % / 7,5 %) sind Gewinn nach Zinsen / Assets. Die Formel braucht ROA vor Zinsen = 24/160 = 48/320 = 15 %: Fall 1: 15 % + 1 × 5 % = 20 %; Fall 2: 15 % + 3 × 5 % = 30 %. Mit 10 % bzw. 7,5 % geht die Formel nicht auf (eigene Nachrechnung).</li>
+</ul></div>
+
+<h3>SAP 2023–2025 (Folien-Auswertung)</h3>
+<ul>
+<li>2025: Nettomarge 19,9 %, ROE 16,3 %, ROA 10,4 %, Current Ratio 1,16, Cash Ratio 0,47, FK-Quote 35,9 %, FK/EK 0,56, EK-Quote 64,1 %</li>
+<li>Nettomarge 19,1 % → 9,2 % → 19,9 %, ROE 13,7 % → 6,9 % → 16,3 %; Bruttomarge konstant 72–73 %; Current Ratio 1,40 → 1,12 → 1,16</li>
+<li>Einmaleffekt 2023: Qualtrics-Verkauf (IFRS 5, aufgegebener Bereich): Jahresüberschuss 5.964 vs. fortgeführt 3.600 → Marge 11,5 %, ROE 8,3 %, ROA 5,3 % statt 19,1 / 13,7 / 8,7 %; Zeitvergleich immer um Einmaleffekte bereinigen</li>
+</ul>
+<div class="rec"><ul>
+<li>Folienlösung SAP (S. 298) fehlerhaft: 2024 sind „Verschuldungsgrad zum Gesamtkapital“ und „zum Eigenkapital“ vertauscht (richtig: 28.431/74.237 = 38,3 % bzw. 28.431/45.806 = 0,62); in den 2023-Formeln steht „Bilanzergebnis“ statt Bilanzsumme.</li>
+<li>DuPont: ROE = (JÜ/Umsatz) × (Umsatz/Bilanzsumme) × (Bilanzsumme/EK); SAP 2025: 19,9 % × 0,523 × 1,561 = 16,3 %.</li>
+<li>Zusatzkennzahlen (nicht auf Folien): Zinsdeckungsgrad = EBIT / Zinsaufwand (&lt; 1 kritisch, ca. 1,5 Minimum, &gt; 3 komfortabel); Net Debt/EBITDA = (verzinsl. Schulden − Cash) / EBITDA; Cash Conversion Cycle = DIO + DSO − DPO.</li>
+<li>ROIC = NOPAT / investiertes Kapital; ROCE = EBIT / (Bilanzsumme − kurzfr. Schulden), Definition variiert; deutsche Lehrbücher: Gesamtkapitalrentabilität = (JÜ + FK-Zinsen) / Gesamtkapital (<a href="https://wallstreetprep.com/knowledge/roic-return-on-invested-capital" target="_blank">WSP</a>).</li>
+</ul></div>
+
+<h3>Übungen</h3>
+
+<div class="exercise"><p><strong>Übung 07.1 – SAP-Kennzahlen 2025 (Folien-Aufgabe):</strong> Berechne für SAP 2025 (Mio. €): Umsatz 36.800, Jahresüberschuss 7.326, EK 45.073, Bilanzsumme 70.362, FK 25.288, kurzfr. Vermögen 20.256, kurzfr. Schulden 17.416, Cash 8.220: Nettomarge, ROE, ROA, Current Ratio, Cash Ratio, FK-Quote, FK/EK, EK-Quote.</p><p class="sol"><strong>Lösung:</strong> Nettomarge 7.326/36.800 = <strong>19,9 %</strong>; ROE 7.326/45.073 = <strong>16,3 %</strong>; ROA 7.326/70.362 = <strong>10,4 %</strong>; Current Ratio 20.256/17.416 = <strong>1,16</strong>; Cash Ratio 8.220/17.416 = <strong>0,47</strong>; FK-Quote 25.288/70.362 = <strong>35,9 %</strong>; FK/EK 25.288/45.073 = <strong>0,56</strong>; EK-Quote 45.073/70.362 = <strong>64,1 %</strong>.</p></div>
+
+<div class="exercise"><p><strong>Übung 07.2 – Laufzeiten SAP und BMW (Folien-Aufgabe):</strong> Berechne Debitoren-, Kreditorenlaufzeit und Lagerdauer 2025 (Mio. €). SAP: Umsatz 36.800, Umsatzkosten 9.986, Ø Forderungen 6.724,5, Ø Verbindlichkeiten 2.209,5, keine Vorräte. BMW: Umsatz 133.453, Umsatzkosten 112.858, Ø Forderungen 2.890, Ø Verbindlichkeiten 13.307, Ø Vorräte 22.834 (BMW-Werte nicht vollständig verifiziert).</p><p class="sol"><strong>Lösung:</strong> SAP: 6.724,5/36.800 × 365 = <strong>66,70 Tage</strong>; 2.209,5/9.986 × 365 = <strong>80,76 Tage</strong>; Lager n. a. BMW: 2.890/133.453 × 365 = <strong>7,90 Tage</strong>; 13.307/112.858 × 365 = <strong>43,04 Tage</strong>; 22.834/112.858 × 365 = <strong>73,85 Tage</strong>.</p></div>
+
+<div class="exercise"><p><strong>Übung 07.3 – Zinsanstieg und Hebel:</strong> ROA (vor Zinsen) 6 %, FK/EK = 2,0. Der Zins steigt von 3 % auf 5 %. ROE vorher und nachher (ohne Steuern)?</p><p class="sol"><strong>Lösung:</strong> Vorher 6 % + 2,0 × (6 % − 3 %) = <strong>12 %</strong>; nachher 6 % + 2,0 × (6 % − 5 %) = <strong>8 %</strong> → ROE sinkt um <strong>4 Prozentpunkte</strong> (−33 %) bei unverändertem operativem Geschäft.</p></div>
+
+</section><section class="chapter" id="kap08">
+<h2>08 · Marktkennzahlen: Marktwert vs. Buchwert</h2>
+
+<h3>Marktwert vs. Buchwert</h3>
+<ul>
+<li>Marktwert EK (Market Value of Equity, Marktkapitalisierung) = Aktienpreis × Anzahl Aktien</li>
+<li>Buchwert EK (Book Value of Equity) = Eigenkapital laut Bilanz (Vermögenswerte − Schulden, bewertet nach Rechnungslegungsregeln, z. B. IFRS)</li>
+<li>Buchwert = rückwärtsgewandt (historische Anschaffungskosten, Regeln); Marktwert = vorwärtsgewandt (Erwartungen an Gewinne/Cashflows)</li>
+<li>Gründe für Abweichung:
+<ul>
+<li>Selbst geschaffene Werte (Marke, Know-how, Kundenstamm, Forschung) fehlen in der Bilanz oder sind nur teilweise enthalten</li>
+<li>Bilanz = vergangene Kosten; Kurs = erwartetes Wachstum und Risiko</li>
+<li>Verlustunternehmen: Buchwert durch angesammelte Verluste klein/negativ, obwohl der Markt auf Zukunft setzt (oder umgekehrt)</li>
+</ul></li>
+<li><span class="rec">IAS 38: Forschungskosten sofort Aufwand, Entwicklungskosten nur bei erfüllten Kriterien aktivierbar, selbst geschaffene Marken/Kundenlisten nie → Buchwert bei wissens-/markenintensiven Firmen systematisch unter Marktwert. <a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/" target="_blank">IFRS: IAS 38</a></span></li>
+</ul>
+
+<h3>Market-to-Book (Kurs-Buchwert-Verhältnis, MtB)</h3>
+<div class="formel">Market-to-Book = Marktwert des Eigenkapitals / Buchwert des Eigenkapitals</div>
+<ul>
+<li>MtB &gt; 1: Markt „sieht" Werte außerhalb der Bilanz (Marke, Technologie, Wachstum)</li>
+<li>MtB &lt; 1: Markt traut weniger zu als die Bilanz (Zweifel an Werthaltigkeit, schwache Rentabilität, Krise)</li>
+<li>MtB ≈ 1: Markt und Bilanz einig; Lesart: Euro pro 1 € Buchwert</li>
+<li>Fallstricke: Buchwert regelabhängig (IFRS/HGB/US-GAAP, Anschaffungskosten vs. Fair Value); bei vielen nicht bilanzierten Immaterialwerten strukturell hoch; bei kleinem/negativem Buchwert nicht interpretierbar</li>
+<li>Beispiel Alpha AG: 54 € × 80 Mio. = 4.320 Mio. €; Buchwert 960 Mio. € → MtB = 4,5</li>
+<li>Folien-Aufgabe (Klausur: MtB-Rechnung, Vergleich, Interpretation): BMW 34,7/98 = 0,35; Tesla 1.400/82 = 17,0; Mercedes ≈ 0,4; VW ≈ 0,16 (Folien-Notizen)
+<ul>
+<li>Auffällig: deutsche Autobauer &lt; 1, Tesla ≈ 17; MtB-Verhältnis Tesla/BMW ≈ 48 (Faustzahl „50-mal")</li>
+<li>MtB &lt; 1 → Anleger zweifeln, dass Werke, Maschinen, Vorräte künftig genug verdienen (Margendruck, E-Mobilität, Zölle, China); MtB 17 → sehr hohes Wachstum eingepreist, großer Teil nicht in der Bilanz</li>
+<li>Aussagekraft begrenzt: Stichtag, Rechnungslegung (IFRS vs. US-GAAP), Finanzdienstleistungsgeschäft der Autobauer, keine Aussage zur Rentabilität, Momentaufnahme</li>
+<li>Investitionsentscheidung: niedriger MtB ≠ Kaufsignal (Value-Falle), hoher MtB ≠ Verkaufssignal (Enttäuschungsrisiko) → Zusatzkennzahlen (ROE, KGV, Dividendenrendite, Verschuldung) nennen</li>
+</ul></li>
+</ul>
+<div class="merke"><strong>Merke:</strong> MtB &lt; 1 = Markt bewertet EK niedriger als die Bilanz; MtB &gt; 1 = Markt sieht stille Werte/Wachstum. Nie isoliert interpretieren.</div>
+
+<h3>Gewinn pro Aktie (EPS) und KGV</h3>
+<div class="formel">EPS = Netto-Gewinn (Net Income) / Anzahl Aktien<br>KGV (Price-Earnings Ratio, P/E) = Aktienpreis / Gewinn pro Aktie</div>
+<ul>
+<li>EPS: Kapitalerhöhungen verwässern, Aktienrückkäufe erhöhen es; bei Verlust negativ</li>
+<li>KGV = Vielfaches des Jahresgewinns je Aktie, das man zahlt (KGV 15 → 15 Jahre Gewinn bei konstantem Gewinn)</li>
+<li>Hoch = Markt erwartet starkes Gewinnwachstum (oder teuer); niedrig = wenig Wachstum, hohes Risiko oder „billig"</li>
+<li>Kehrwert = Gewinnrendite (Earnings Yield): KGV 20 → 5 %</li>
+<li>Fallstricke:
+<ul>
+<li>Bei Verlust (EPS &lt; 0) nicht aussagekräftig</li>
+<li>Einmaleffekte verzerren</li>
+<li>Zyklische Branchen (Auto, Chemie): im Gewinntief hohes, im Hoch niedriges KGV → niedriges KGV kein sicheres Kaufsignal</li>
+<li>Vergleich nur innerhalb derselben Branche, gleicher Stichtag/Gewinndefinition; Immobilienfirmen mit Fair Value (z. B. Vonovia) kaum vergleichbar (extrem hoch/schwankend/negativ)</li>
+</ul></li>
+<li>Folien-Aufgabe (BMW, Allianz, Siemens, Vonovia, Fresenius): Kurse und EPS selbst beschaffen; Antwort: Stichtag einheitlich, KGV mit Dividendenrendite, Verschuldung, Wachstum, Branchenrisiko kombinieren</li>
+<li><span class="rec">Trailing P/E (Gewinn letzte 12 Monate, berichtet, verlässlicher) vs. Forward P/E (erwarteter Gewinn nächste 12 Monate, zukunftsorientiert, schätzungsabhängig); IFRS-EPS nutzt gewichtete durchschnittliche Aktienzahl (IAS 33, nicht verifiziert), Folienformel vereinfacht. <a href="https://www.accountingtools.com/articles/the-difference-between-forward-pe-and-trailing-pe.html" target="_blank">AccountingTools</a></span></li>
+</ul>
+
+<h3>Dividendenkennzahlen</h3>
+<div class="formel">Dividendenauszahlungsrate (Payout Ratio) = Dividende je Aktie / Gewinn je Aktie<br>Dividendenrendite (Dividend Yield) = Dividende je Aktie / Aktienpreis</div>
+<ul>
+<li>Payout: Anteil des Gewinns, der ausgeschüttet wird; Rest (1 − Payout) = Thesaurierung (Gewinnrücklage)</li>
+<li>Hoch = reifes Unternehmen/aktionärsfreundlich; niedrig = Wachstumsfirma, die reinvestiert; &gt; 100 % = Ausschüttung aus der Substanz, nicht dauerhaft haltbar</li>
+<li>Dividendenrendite: laufende „Verzinsung" in Dividenden; fällt der Kurs, steigt die Rendite bei gleicher Dividende → Warnsignal statt Schnäppchen; Kursentwicklung nicht enthalten (Gesamtrendite = Dividendenrendite + Kursrendite)</li>
+<li>Beispiel Alpha AG: EPS 240/80 = 3,00 €; KGV 54/3,00 = 18; Dividende 1,80 € → Payout 60 %, Rendite 3,33 %; ausgeschüttet 144 Mio. €, thesauriert 96 Mio. €</li>
+<li>Wirkung auf den Kurs: am Ex-Dividenden-Tag Kurs fällt theoretisch um etwa die Dividende (80 € − 4 € = 76 €); Aktionärsvermögen gleich (Aktie + Bargeld)</li>
+<li>Dividende vs. keine Dividende:
+<ul>
+<li>Pro Dividende: laufender Zahlungsstrom, Disziplin fürs Management, Signalwirkung, sicherer als erhoffte Kursgewinne</li>
+<li>Pro Thesaurierung: wenn Rendite &gt; Kapitalkosten, steigt der Aktienwert stärker; Kursgewinne oft erst beim Verkauf besteuert; keine Wiederanlagekosten</li>
+<li>Fazit: Wachstumsfirmen behalten ein, reife Firmen ohne gute Projekte schütten aus; „selbstgemachte Dividende" durch Aktienverkauf möglich</li>
+</ul></li>
+<li><span class="rec">Modigliani/Miller (1961): im perfekten Markt ist Ausschüttungspolitik irrelevant, Kurs fällt am Ex-Tag um die Dividende; empirisch oft etwas weniger (Steuern, Transaktionskosten). <a href="https://pages.stern.nyu.edu/~adamodar/podcasts/cfspr23/session22slides.pdf" target="_blank">Damodaran</a></span></li>
+</ul>
+
+<h3>Enterprise-Value-Multiplikatoren (Folie)</h3>
+<div class="formel">EV = Marktwert EK + Schulden − Kasse<br>EV/EBIT = EV / EBIT; EV/Sales = EV / Umsatz</div>
+<ul>
+<li>EV = Preis für das ganze Unternehmen (Eigentümer und Gläubiger) abzüglich Kasse</li>
+<li>EV/EBIT niedrig = „billig" (oder schlechte Aussichten), hoch = „teuer" (oder Wachstum); EV/Sales v. a. bei negativem/unaussagekräftigem Gewinn, sagt nichts über Profitabilität</li>
+<li>Zähler und Nenner müssen passen: EV (alle Kapitalgeber) ↔ Größe vor Zinsen; KGV: Aktienpreis (nur Eigentümer) ↔ Gewinn nach Zinsen</li>
+<li>Beispiel Beta AG: 5.000 + 1.800 − 600 = 6.200 Mio. €; EBIT 500 → 12,4; Umsatz 4.000 → 1,55</li>
+</ul>
+<div class="merke"><strong>Merke:</strong> Standard-Werkzeugkasten: EPS, MtB, KGV, Payout, Dividendenrendite (plus EV/EBIT, EV/Sales); immer erst rechnen, dann vergleichen (gleicher Stichtag, gleiche Branche) und interpretieren.</div>
+
+<h3>Übungen</h3>
+<div class="exercise"><p><strong>Übung 08.1 – Market-to-Book:</strong> BMW: Marktwert EK 34,7 Mrd., Buchwert EK 98 Mrd.; Tesla: 1.400 Mrd. bzw. 82 Mrd. Berechne MtB, Faktor Tesla zu BMW und interpretiere.</p><p class="sol"><strong>Lösung:</strong> BMW: 34,7/98 = <strong>0,35</strong>; Tesla: 1.400/82 = <strong>17,07 ≈ 17,0</strong>. Faktor: 17,07/0,354 ≈ <strong>48 (≈ 50-mal)</strong>. BMW &lt; 1: Markt zweifelt an Werthaltigkeit/Rentabilität; Tesla: sehr hohes Wachstum eingepreist, Werte nicht bilanziert. Einschränkung: Stichtag, IFRS vs. US-GAAP, kein Rentabilitätsmaß.</p></div>
+<div class="exercise"><p><strong>Übung 08.2 – KGV:</strong> Kurs/EPS: Auto 40 €/5,00 €; Versicherer 250 €/25 €; Immobilien 20 €/−1,50 €; Tech 300 €/4,00 €. Berechne KGV und Gewinnrendite. Zusatz: Delta, Kurs 60 €, EPS letzte 12 Monate 2,00 €, erwartet 3,00 € → Trailing-/Forward-KGV?</p><p class="sol"><strong>Lösung:</strong> Auto 40/5 = <strong>8</strong> (12,5 %); Versicherer 250/25 = <strong>10</strong> (10 %); Tech 300/4 = <strong>75</strong> (1,33 %); Immobilien 20/(−1,5) = −13,3 → <strong>nicht aussagekräftig</strong> (Verlust). Delta: Trailing 60/2 = <strong>30</strong>; Forward 60/3 = <strong>20</strong>. Niedrigstes KGV (Auto) nicht automatisch billig: zyklisch, Gewinn evtl. am Hoch.</p></div>
+<div class="exercise"><p><strong>Übung 08.3 – Dividenden:</strong> Firma Y: Dividende 4,80 €; 2024 Kurs 120 €, EPS 8,00 €; 2025 Kurs 96 €, EPS 4,00 €. Berechne Dividendenrendite und Payout beider Jahre; bewerte. Zusatz: Kurs 80 €, Dividende 4 € → theoretischer Ex-Kurs?</p><p class="sol"><strong>Lösung:</strong> Rendite 2024: 4,80/120 = <strong>4,0 %</strong>; 2025: 4,80/96 = <strong>5,0 %</strong>. Payout 2024: 4,80/8,00 = <strong>60 %</strong>; 2025: 4,80/4,00 = <strong>120 %</strong>. Rendite stieg nur wegen Kursfall (−20 %), Dividende über Gewinn → Kürzungsrisiko („Dividendenfalle"). Ex-Kurs: 80 − 4 = <strong>76 €</strong>.</p></div>
+</section><section class="chapter" id="kap09">
+<h2>09 · Zusatz: IAS-Standards (Klausurnotizen)</h2>
+
+<h3>1. IAS 16 Sachanlagen (Property, Plant and Equipment)</h3>
+<div class="rec">
+<ul>
+<li><strong>Scope/Definition:</strong> materielle Vermögenswerte für Produktion, Lieferung, Vermietung oder Verwaltung, voraussichtlich länger als eine Periode genutzt (IAS 16.6, nicht verifiziert). Ausgenommen u. a. Vorräte (IAS 2), zur Veräußerung gehalten (IFRS 5), Renditeimmobilien (IAS 40) (nicht verifiziert).</li>
+<li><strong>Ansatz:</strong> sobald (a) künftiger Nutzen wahrscheinlich und (b) Anschaffungs-/Herstellungskosten (AHK) verlässlich bewertbar (IAS 16.7, <a href="https://www.iasplus.com/standard/ias16.htm" target="_blank">IAS Plus</a>). Zeitpunkt: Übergang der Verfügungsmacht bzw. Fertigstellung (nicht verifiziert).</li>
+<li><strong>Erstbewertung:</strong> AHK = Kaufpreis − Rabatte/Skonti + Zölle + direkt zurechenbare Kosten (Transport, Montage, Test) + geschätzte Rückbaukosten; keine allgemeinen Verwaltungskosten, keine Anlaufverluste (nicht verifiziert).</li>
+<li><strong>Planmäßige Abschreibung:</strong> systematisch über die Nutzungsdauer auf (AHK − Restwert), ab Betriebsbereitschaft; Grundstücke nicht. <strong>Komponentenansatz:</strong> Teile mit unterschiedlicher Nutzungsdauer getrennt abschreiben, z. B. Flugzeug: Zelle/Triebwerk (IAS 16.43, <a href="https://dart.deloitte.com/USDART/home/publications/deloitte/additional-deloitte-guidance/roadmap-ifrs-us-gaap-comparison/chapter-1-assets/1-6-property-plant-equipment" target="_blank">Deloitte</a>).</li>
+<li><strong>Wertminderung:</strong> bei Anzeichen Test nach IAS 36: Buchwert &gt; erzielbarer Betrag → Abwertung in der GuV (nicht verifiziert).</li>
+</ul>
+<table>
+<tr><th>Folgebewertung</th><th>Buchwert</th><th>Besonderheit</th></tr>
+<tr><td>Anschaffungskostenmodell (IAS 16.30)</td><td>AHK − Abschreibung − Wertminderung</td><td>Standardfall</td></tr>
+<tr><td>Neubewertungsmodell (IAS 16.31)</td><td>Fair Value − spätere Abschreibung − Wertminderung</td><td>je Klasse einheitlich; Aufwertung → OCI/Rücklage</td></tr>
+</table>
+<p>Quelle: <a href="https://www.iasplus.com/standard/ias16.htm" target="_blank">IAS Plus</a>, <a href="https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias16.html" target="_blank">IFRS Foundation</a></p>
+</div>
+
+<div class="rec">
+<strong>Was passiert im 2. Jahr in der GuV nach Aktivierung?</strong> Beispiel: Maschine 100.000 € (Kaufpreis 98.000 − Skonto 2.000 + Fracht 2.500 + Montage 1.500), 5 Jahre linear, Restwert 0 → 20.000 €/Jahr.
+<table>
+<tr><th>Zeitpunkt</th><th>Bilanz (Buchwert)</th><th>GuV</th><th>Cashflow</th></tr>
+<tr><td>Zugang Jahr 1</td><td>Anlagevermögen +100.000; Bank −100.000 (oder Verbindlichkeit)</td><td>keine Wirkung (Aktivtausch)</td><td>Investition −100.000 bei Zahlung</td></tr>
+<tr><td>Ende Jahr 1</td><td>80.000</td><td>Abschreibung −20.000</td><td>0</td></tr>
+<tr><td>Ende Jahr 2</td><td>60.000</td><td>Abschreibung −20.000</td><td>0</td></tr>
+<tr><td>Ende Jahr 5</td><td>0</td><td>Abschreibung −20.000</td><td>0</td></tr>
+</table>
+<ul>
+<li>Jahr 2: einziger GuV-Effekt ist die Abschreibung als Aufwand; die Anschaffung selbst belastet die GuV nie, der Vermögenswert verteilt sich über die Nutzungsdauer.</li>
+<li>Abschreibung ist nicht zahlungswirksam: Im indirekten Cashflow wird sie zum Ergebnis addiert. Steuern bleiben unberücksichtigt. Rechnung per Python geprüft.</li>
+</ul>
+</div>
+
+<h3>2. IAS 38 Immaterielle Vermögenswerte</h3>
+<div class="rec">
+<ul>
+<li><strong>Definition (IAS 38.8):</strong> identifizierbarer, nicht monetärer Vermögenswert ohne physische Substanz. Merkmale: <em>identifizierbar</em> (separierbar oder aus vertraglichen/gesetzlichen Rechten), <em>Beherrschung</em> (Verfügungsmacht über den Nutzen), <em>künftiger wirtschaftlicher Nutzen</em> (Erlöse, Kostensenkung) (<a href="https://www.iasplus.com/en/standards/ias/ias38" target="_blank">IAS Plus</a>; Absatznummern 12/21 nicht verifiziert).</li>
+<li><strong>Ansatz:</strong> Definition erfüllt + Nutzenzufluss wahrscheinlich + AHK verlässlich bewertbar; sonst sofort Aufwand. Bei Einzelerwerb gilt das Wahrscheinlichkeitskriterium als erfüllt (nicht verifiziert).</li>
+<li><strong>Erstbewertung:</strong> AHK; selbst erstellt nur Entwicklungskosten ab Kriterienerfüllung (siehe Block 3); im Unternehmenszusammenschluss Fair Value.</li>
+<li><strong>Folgebewertung:</strong> Anschaffungskostenmodell, oder Neubewertung nur bei aktivem Markt (IAS 38.75/78, nicht verifiziert). Nutzungsdauer <em>bestimmbar</em> → planmäßige Abschreibung. <em>Unbestimmbar</em> → keine Abschreibung, jährlicher Impairment-Test nach IAS 36 (IAS 38.107–108, nicht verifiziert).</li>
+</ul>
+<strong>Identisch zu Sachanlagen? Gegenüberstellung:</strong>
+<table>
+<tr><th>Aspekt</th><th>IAS 16</th><th>IAS 38</th></tr>
+<tr><td>Gegenstand</td><td>materiell</td><td>ohne physische Substanz</td></tr>
+<tr><td>Ansatz</td><td>Nutzen wahrscheinlich, AHK verlässlich</td><td>gleich + identifizierbar + beherrscht</td></tr>
+<tr><td>Selbst erstellt</td><td>aktivierbar (Herstellungskosten)</td><td>nur Entwicklung (6 Kriterien); Forschung, Marken, Goodwill nie</td></tr>
+<tr><td>Folgebewertung</td><td>Kosten- oder Neubewertungsmodell frei wählbar</td><td>Neubewertung nur bei aktivem Markt (selten)</td></tr>
+<tr><td>Abschreibung</td><td>immer planmäßig (außer Grundstücke)</td><td>planmäßig nur bei bestimmbarer Nutzungsdauer</td></tr>
+<tr><td>Wertminderung</td><td>IAS 36 bei Anzeichen</td><td>IAS 36; bei unbestimmbarer Nutzungsdauer jährlich Pflicht</td></tr>
+<tr><td>Komponentenansatz</td><td>ja</td><td>praktisch nicht</td></tr>
+</table>
+<ul>
+<li><strong>Gleich:</strong> Grundstruktur (AHK, zwei Modelle, planmäßige Abschreibung, IAS 36). <strong>Anders:</strong> Identifizierbarkeit/Beherrschung, Selbsterstellung, Neubewertung, unbestimmbare Nutzungsdauer.</li>
+</ul>
+</div>
+
+<h3>3. Forschungs- und Entwicklungskosten (IAS 38.52–67)</h3>
+<div class="rec">
+<ul>
+<li><strong>Forschung</strong> (eigenständige Suche nach neuem Wissen) → immer Aufwand, da künftiger Nutzen nicht nachweisbar. Nicht trennbare Forschung/Entwicklung gilt als Forschung (IAS 38.53, nicht verifiziert).</li>
+<li><strong>Entwicklung</strong> (Anwendung der Ergebnisse vor Produktionsbeginn) → <em>Aktivierungspflicht</em>, wenn alle 6 Kriterien kumulativ nachgewiesen sind (IAS 38.57 a–f, Wortlaut nicht verifiziert):
+<ol>
+<li>technische Realisierbarkeit der Fertigstellung,</li>
+<li>Absicht zur Fertigstellung,</li>
+<li>Fähigkeit zur Nutzung oder zum Verkauf,</li>
+<li>künftiger Nutzen (Markt oder interner Nutzen nachgewiesen),</li>
+<li>Verfügbarkeit technischer, finanzieller und sonstiger Ressourcen,</li>
+<li>verlässliche Bewertbarkeit der Entwicklungskosten.</li>
+</ol></li>
+<li>Aktiviert wird erst ab dem Zeitpunkt der Kriterienerfüllung; früher erfasster Aufwand wird nicht nachaktiviert (<a href="https://www.iasplus.com/en/standards/ias/ias38" target="_blank">IAS Plus</a>).</li>
+<li><strong>Nie aktivierbar:</strong> selbst geschaffener Goodwill (IAS 38.48), selbst geschaffene Marken, Verlagstitel, Kundenlisten (IAS 38.63), da Kosten vom laufenden Geschäft nicht abgrenzbar (<a href="https://www.iasplus.com/en/standards/ias/ias38" target="_blank">IAS Plus</a>).</li>
+<li><strong>Beispiel:</strong> Forschung 200.000 → Aufwand; Entwicklung vor Kriterienerfüllung 150.000 → Aufwand; danach 350.000 → aktivieren. Nutzung 5 Jahre → Abschreibung 70.000/Jahr. GuV der Projektphase: 350.000 Aufwand, Bilanz: 350.000 immaterieller Vermögenswert.</li>
+</ul>
+</div>
+
+<h3>4. Unternehmenszusammenschluss: Definition, Abgrenzung, Formen</h3>
+<div class="rec">
+<ul>
+<li><strong>Definition (IFRS 3, Anhang A):</strong> Transaktion oder sonstiges Ereignis, durch das ein Erwerber die Beherrschung über einen oder mehrere Geschäftsbetriebe erlangt (<a href="https://www.iasplus.com/en/standards/ifrs/ifrs3/" target="_blank">IAS Plus</a>). Auch „Mergers of equals“ fallen darunter; ein Erwerber ist trotzdem zu identifizieren (IFRS 3.6, <a href="https://www.IFRS.org/content/dam/ifrs/supporting-implementation/agenda-decisions/2014/ifrs-3-identification-of-the-acquirer-ifrs-3-ifrs-10.pdf" target="_blank">IFRIC</a>).</li>
+<li><strong>Abgrenzung:</strong> Geschäftsbetrieb (business) = integrierte Gruppe von Tätigkeiten und Vermögenswerten (Detailkriterien nicht verifiziert). Erwerb einer Gruppe von Vermögenswerten ohne Geschäftsbetrieb → Vermögenserwerb: IFRS 3 nicht anwendbar, AHK auf Einzelposten verteilt, <em>kein Goodwill</em> (IAS Plus).</li>
+<li><strong>Drei Formen</strong> (übliche Dreiteilung deutscher Lehrbücher, im Standard nicht so benannt; welche Einteilung der Foliensatz nutzt, ist nicht verifiziert):
+<ol>
+<li><em>Verschmelzung (Merger):</em> Gesamtrechtsnachfolge, übertragender Rechtsträger erlischt; Abbildung beim Übernehmer.</li>
+<li><em>Anteilserwerb (Share Deal):</em> Zielunternehmen bleibt rechtlich selbständig → Tochterunternehmen → Konzernabschluss, Goodwill in der Konsolidierung.</li>
+<li><em>Vermögenserwerb (Asset Deal):</em> Einzelübertragung von Vermögenswerten/Schulden; IFRS 3 nur, wenn Geschäftsbetrieb.</li>
+</ol></li>
+<li>Andere Einteilungen: IFRS 3.B5 nach Gegenleistung (Bargeld, Schulden, Eigenkapital, nur Vertrag), B6 nach Struktur (Tochterwerdung, Nettovermögensübertragung, Übertragung auf neue Einheit) (<a href="https://www.iasplus.com/en/standards/ifrs/ifrs3/" target="_blank">IAS Plus</a>).</li>
+</ul>
+</div>
+
+<h3>5. Kontrollkonzept und Konsolidierungsform</h3>
+<div class="rec">
+<ul>
+<li><strong>Beherrschung (IFRS 10):</strong> Investor hat (1) Verfügungsgewalt (power) über relevante Tätigkeiten, (2) Risiko/Anrecht auf variable Rückflüsse, (3) Fähigkeit, die Macht zur Beeinflussung der Rückflüsse einzusetzen (Verknüpfung Macht–Rückflüsse; Prinzipal vs. Agent). Alle drei kumulativ (<a href="https://www.iasplus.com/en/standards/ifrs/ifrs10" target="_blank">IAS Plus</a>, <a href="https://www2.deloitte.com/mt/en/pages/audit/articles/mt-audit-ifrs10.html" target="_blank">Deloitte</a>).</li>
+<li><strong>Regelfall:</strong> Stimmrechtsmehrheit &gt; 50 %.</li>
+<li><strong>Kontrolle mit &lt; 50 %:</strong> faktische Kontrolle (großer Anteil bei Streubesitz, B42–B46); substanzielle potenzielle Stimmrechte (Optionen, Wandelrechte, B47–B50); Verträge/Vereinbarungen.</li>
+<li><strong>Keine Kontrolle trotz &gt; 50 %:</strong> Stimmrechte nicht substanziell (B22–B25), z. B. Dritter lenkt per Vertrag oder Gesetz (Insolvenzverwalter, Aufsicht); oder der Investor hält nur Schutzrechte (B26–B28). Schutzrechte der <em>Minderheit</em> verhindern die Kontrolle des Mehrheitsgesellschafters dagegen normalerweise nicht. Die Formulierung der Notizen („Schutzrechte/Beherrschungsausschluss“) ist so zu lesen; Absatznummern nach Deloitte/IAS Plus, nicht am Originaltext geprüft.</li>
+</ul>
+<table>
+<tr><th>Beziehung</th><th>Kriterium</th><th>Abbildung</th></tr>
+<tr><td>Tochterunternehmen</td><td>Beherrschung (IFRS 10)</td><td>Vollkonsolidierung</td></tr>
+<tr><td>Gemeinschaftsunternehmen (joint venture)</td><td>gemeinsame Führung, Anrecht auf Nettovermögen (IFRS 11)</td><td>Equity-Methode</td></tr>
+<tr><td>Assoziiertes Unternehmen</td><td>maßgeblicher Einfluss, Vermutung ab 20 % Stimmrechte (IAS 28)</td><td>Equity-Methode</td></tr>
+<tr><td>Sonstige Beteiligung</td><td>kein Einfluss, Vermutung unter 20 %</td><td>Finanzinstrument (IFRS 9)</td></tr>
+</table>
+<ul>
+<li>20 %-Grenze ist eine widerlegbare Vermutung, keine feste Schwelle (<a href="https://www.iasplus.com/en/standards/ias/ias28-2011" target="_blank">IAS Plus, IAS 28</a>). Gemeinschaftliche Tätigkeit (joint operation) → anteilige Erfassung, keine Equity-Methode (nicht verifiziert).</li>
+<li><strong>Prinzip Vollkonsolidierung:</strong> 100 % der Vermögenswerte, Schulden, Erträge und Aufwendungen des Tochterunternehmens, unabhängig von der Quote. Kapitalkonsolidierung: Beteiligungsbuchwert gegen anteiliges neu bewertetes Eigenkapital, Rest = Goodwill. Anteile nicht beherrschender Gesellschafter (NCI) separat im Eigenkapital, ebenso ihr Ergebnisanteil. Konzerninterne Beziehungen eliminieren (nicht verifiziert).</li>
+<li><strong>Equity-Methode:</strong> Beteiligung zu Anschaffungskosten, fortgeschrieben um den Anteil am Ergebnis; eine Zeile in Bilanz und GuV.</li>
+</ul>
+</div>
+
+<h3>6. Akquisitionsmethode und Goodwill</h3>
+<div class="rec">
+<ul>
+<li><strong>Schritte (IFRS 3.5):</strong> (1) Erwerber identifizieren, (2) Erwerbszeitpunkt (Kontrollerlangung), (3) identifizierbare Vermögenswerte, Schulden und NCI ansetzen und bewerten (grundsätzlich Fair Value; auch bisher nicht bilanzierte Marken/Kundenlisten des Erwerbsobjekts), (4) Goodwill oder Gewinn aus günstigem Kauf (<a href="https://www.iasplus.com/en/standards/ifrs/ifrs3/" target="_blank">IAS Plus</a>). NCI wahlweise zum Fair Value (Full Goodwill) oder anteiligem Nettovermögen (Partial Goodwill) (nicht verifiziert).</li>
+</ul>
+<div class="formel">Goodwill = Gegenleistung + NCI + Fair Value bisher gehaltener Anteile − Fair Value des identifizierbaren Nettovermögens</div>
+<ul>
+<li><strong>Wann kommt Goodwill ins Spiel?</strong> Nur wenn die Summe links das identifizierbare Nettovermögen übersteigt (Residualgröße, nicht einzeln identifizierbar).</li>
+<li><strong>Bargain Purchase:</strong> Differenz negativ → erst Überprüfung von Identifikation und Bewertung (IFRS 3.34–36, nicht verifiziert), verbleibender Betrag sofort als Ertrag in der GuV (IAS Plus).</li>
+<li><strong>Beispiel:</strong> Nettovermögen zu Fair Value 700.000 (Buchwert-Eigenkapital 550.000 + stille Reserven 150.000, ohne latente Steuern); Erwerb von 80 %. Gegenleistung 900.000 und NCI zum Fair Value 200.000 → Goodwill <strong>400.000</strong>. NCI anteilig (20 % × 700.000 = 140.000) → Goodwill 340.000. Gegenleistung 600.000 + NCI 140.000 − 700.000 = −40.000 → Ertrag 40.000 nach Prüfung.</li>
+<li><strong>Folgebewertung:</strong> keine planmäßige Abschreibung; jährlicher Werthaltigkeitstest nach IAS 36 (Impairment-Only), Wertminderung ergebnismindernd (nicht verifiziert).</li>
+<li><strong>Aktuell (Stand 29.11.2026):</strong> IFRS 18 gilt ab 1.1.2027 und ersetzt IAS 1; sie ändert die Darstellung der GuV, nicht Ansatz/Bewertung nach IAS 16/38/IFRS 3 (<a href="https://www.iasplus.com/en/standards/ifrs/ifrs-18" target="_blank">IAS Plus</a>). IASB: Goodwill-Projekt (Exposure Draft 2024) noch in Beratung, keine Wiedereinführung der Goodwill-Abschreibung belegt (<a href="https://www.ifrs.org/projects/work-plan/goodwill-and-impairment/" target="_blank">IFRS Foundation</a>); IAS 38 wird überprüft, Nov 2026 nur gezielte Überarbeitung der Ansatzregeln, kein Entwurf (<a href="https://www.ifrs.org/projects/work-plan/intangible-assets" target="_blank">IFRS Foundation</a>).</li>
+</ul>
+</div>
+
+<h3>Übungen</h3>
+<div class="exercise"><p><strong>Übung 09.1 – Abschreibung im 2. Jahr:</strong> Maschine am 1.1. Jahr 1 für 200.000 € gekauft und bezahlt, Restwert 20.000 €, Nutzungsdauer 6 Jahre linear. Wie wirkt Jahr 2 auf GuV, Bilanz und Cashflow?</p><p class="sol"><strong>Lösung:</strong> Abschreibung = (200.000 − 20.000)/6 = <strong>30.000 €/Jahr</strong>. Buchwert Ende Jahr 1 = 170.000, Ende Jahr 2 = <strong>140.000</strong>. GuV Jahr 2: nur 30.000 Aufwand. Bilanz: Maschine sinkt auf 140.000. Cashflow: keine Zahlung, Abschreibung wird im indirekten Cashflow addiert.</p></div>
+<div class="exercise"><p><strong>Übung 09.2 – Entwicklungskosten:</strong> Projekt: Forschung 80.000 €, Entwicklung Jan–Jun 60.000 € (Kriterien noch nicht alle erfüllt), ab 1.7. alle 6 Kriterien erfüllt, Jul–Dez 90.000 €. Zusätzlich 40.000 € Werbung für die selbst geschaffene Marke. Was wird aktiviert, was ist Aufwand?</p><p class="sol"><strong>Lösung:</strong> Aktiviert nur die Entwicklung ab 1.7.: <strong>90.000 €</strong>. Aufwand: 80.000 + 60.000 + 40.000 = <strong>180.000 €</strong> (Marke nie aktivierbar, frühere Entwicklung nicht nachaktivierbar). Gesamtausgaben 270.000.</p></div>
+<div class="exercise"><p><strong>Übung 09.3 – Goodwill:</strong> M erwirbt 80 % der T für 1.000.000 €. Nettovermögen von T zum Fair Value 1.100.000 €. a) NCI anteilig, b) NCI zum Fair Value 230.000 €, c) wie a), aber Gegenleistung 800.000 €.</p><p class="sol"><strong>Lösung:</strong> a) NCI = 20 % × 1.100.000 = 220.000; 1.000.000 + 220.000 − 1.100.000 = <strong>120.000 Goodwill</strong>. b) 1.000.000 + 230.000 − 1.100.000 = <strong>130.000</strong>. c) 800.000 + 220.000 − 1.100.000 = −80.000 → <strong>Bargain Purchase</strong>, nach Überprüfung 80.000 Ertrag. Kein planmäßiger Abschreibungsaufwand, nur jährlicher Impairment-Test.</p></div>
+<div class="exercise"><p><strong>Übung 09.4 – Kontrolle und Konsolidierungsform:</strong> Ordnen Sie zu: a) 35 % Stimmrechte, Rest auf viele Kleinaktionäre verteilt, Hauptversammlungs-Präsenz meist 45 %; b) 25 % Stimmrechte mit Sitz im Aufsichtsrat, kein Beherrschen; c) 12 %, kein Einfluss; d) 60 % Stimmrechte, aber ein Insolvenzverwalter lenkt die relevanten Tätigkeiten.</p><p class="sol"><strong>Lösung:</strong> a) faktische Kontrolle (Verfügungsgewalt trotz &lt; 50 %) → <strong>Vollkonsolidierung</strong>. b) maßgeblicher Einfluss → <strong>Equity-Methode</strong> (IAS 28). c) <strong>Finanzinstrument</strong> (IFRS 9). d) keine Verfügungsgewalt trotz &gt; 50 % → <strong>keine Vollkonsolidierung</strong>, Abbildung nach IFRS 9 (oder IAS 28 bei Einfluss).</p></div>
+</section>
+<footer>Pinke Inhalte stammen aus Zusatzrecherche (Suchtreffer; „nicht verifiziert“ = nicht belegt) und sollten vor der Klausur mit den Folien abgeglichen werden.</footer>
+</body></html>
