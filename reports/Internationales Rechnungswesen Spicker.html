@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spicker Internationales Rechnungswesen</title>
+<style>
+:root{--ink:#17202f;--muted:#5b6475;--line:#cfd3dc;--accent:#12285c;--gold:#e8a900;
+--rec-bg:#ffe6f2;--rec-bar:#e0227f;--rec-ink:#9c1259;--merke-bg:#fff6d6;--merke-bar:#e8a900;
+--ex-bg:#eef7ee;--ex-bar:#3a8f4e;--formel-bg:#eef0f5}
+@page{size:A4;margin:12mm 12mm 13mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:8.5pt/1.32 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:.5px}
+h1{font-size:17pt;margin:0 0 2px;color:var(--accent)}
+.sub{margin:0 0 5px;color:var(--muted);font-size:8.5pt}
+.legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:8pt;margin:0 0 6px;padding:4px 6px;border:1px solid var(--line);border-radius:5px}
+.legend span{padding:0 5px;border-left:3px solid var(--line)}
+.legend .rec{border-left-color:var(--rec-bar)}
+.legend .m{background:var(--merke-bg);border-left-color:var(--merke-bar)}
+.legend .e{background:var(--ex-bg);border-left-color:var(--ex-bar)}
+section.chapter{margin:0 0 6px}
+section.chapter h2{font-size:12.5pt;margin:9px 0 3px;color:var(--accent);border-bottom:2px solid var(--gold);padding-bottom:1px;break-after:avoid}
+section.chapter h3{font-size:10pt;margin:6px 0 1px;color:var(--accent);break-after:avoid}
+p{margin:2px 0}
+ul,ol{margin:1px 0 2px;padding-left:15px}
+li{margin:0 0 .5px}
+li>ul,li>ol{margin:0}
+.rec{background:var(--rec-bg);color:var(--rec-ink)}
+span.rec{padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+div.rec{border-left:3px solid var(--rec-bar);padding:2px 6px;margin:3px 0;border-radius:0 4px 4px 0}
+div.rec ul,div.rec ol{margin:1px 0}
+table.rec{background:var(--rec-bg);color:var(--rec-ink)}
+table{border-collapse:collapse;margin:3px 0;width:100%;font-size:7.7pt;line-height:1.22}
+th,td{border:.5px solid var(--line);padding:1px 4px;text-align:left;vertical-align:top}
+th{background:var(--formel-bg)}
+table.rec th,table.rec td,div.rec table th,div.rec table td{border-color:var(--rec-bar);background:transparent}
+tr{break-inside:avoid}
+.merke{background:var(--merke-bg);border-left:3px solid var(--merke-bar);padding:2px 6px;margin:3px 0;border-radius:0 4px 4px 0}
+.formel{background:var(--formel-bg);border-left:3px solid var(--accent);padding:1px 6px;margin:2px 0;
+ font-family:ui-monospace,Menlo,Consolas,monospace;font-size:7.7pt;white-space:pre-wrap;border-radius:0 4px 4px 0}
+.exercise{background:var(--ex-bg);border-left:3px solid var(--ex-bar);padding:2px 6px;margin:3px 0;border-radius:0 4px 4px 0;break-inside:avoid}
+.exercise p{margin:1px 0}
+.sol{color:#1f4d2b}
+figure.abb{margin:4px 0;padding:0;text-align:center;break-inside:avoid}
+figure.abb img{max-width:100%;max-height:78mm;border:.5px solid var(--line);border-radius:3px}
+figure.abb.half img{max-height:56mm}
+figure.abb figcaption{font-size:7.5pt;color:var(--muted);margin-top:1px}
+section.chapter{column-count:2;column-gap:6mm}section.chapter h2{column-span:all}.exercise,.merke,.rec,.formel,table{break-inside:avoid}
+footer{font-size:7.5pt;color:var(--muted);margin-top:6px}
+</style></head>
+<body>
+<h1>Spicker Internationales Rechnungswesen</h1>
+<p class="sub">Klausurthemen, stark vereinfacht</p>
+<div class="legend">
+ <span>Normal = Folieninhalt</span>
+ <span class="rec">Pink = recherchiert, nicht auf den Folien</span>
+ <span class="m">Merke / Formel</span>
+ <span class="e">Übung mit Lösung</span>
+</div>
+<section class="chapter" id="kapSpicker">
+<h2>Spicker Internationales Rechnungswesen</h2>
+
+<h3>Theoriefragen: Warum Accounting?</h3>
+<ul>
+<li>Informationssystem: Buchungen → Abschluss → Reports je Nutzer</li>
+<li>Kette: Tätigkeit → Judgments → Useful Information → Good Decisions → Prosperous Society</li>
+<li>Nutzer, andere Fragen: Aktionäre (Dividende?), Gläubiger (Zins, Rückzahlung?), Staat (Steuern)</li>
+<li><span class="rec">Manager wissen mehr als Eigentümer (Informationsasymmetrie) → geprüfter Abschluss senkt Agency Costs</span></li>
+<li>Beispiele: Bayer/Wirtz (Konsolidierung folgt Kontrolle), Wirecard (1,9 Mrd. € fehlen), VW-Diesel (Rückstellung 16,2 Mrd. €)</li>
+</ul>
+
+<h3>Empirische Evidenz: Earnings Management</h3>
+<ul>
+<li>Knick bei null: zu wenige kleine Verluste, zu viele kleine Gewinne</li>
+<li>Analysten: „meet or beat“ (Klasse 0 am höchsten)</li>
+<li>Grund: Verlust alarmiert Aktionäre, Banken, Lieferanten</li>
+<li>Stellschrauben: Rückstellungen, Abschreibung/Nutzungsdauer, Umsatzzeitpunkt</li>
+<li><span class="rec">Hinweis im Aggregat, kein Beweis; ≠ Bilanzbetrug</span></li>
+</ul>
+
+<h3>IFRS: Gründe, Was, Wie</h3>
+<ul>
+<li>Gründe: Vergleichbarkeit, ein Standard statt je Land, bessere Kapitalmärkte, einfachere M&amp;A</li>
+<li>Abschlussfunktionen I-A-D: Information, Ausschüttung, Dokumentation</li>
+<li>Eselsbrücke 73 – 01 – 02 – 05: IASC, IASB, IAS-VO, IFRS-Pflicht</li>
+<li>Pflicht: Konzernabschluss + kapitalmarktorientiert; sonst Wahlrecht; Einzelabschluss → HGB</li>
+<li>Endorsement: IASB → EFRAG → ARC → Kommission → Parlament/Rat</li>
+</ul>
+
+<h3>IFRS: Hierarchie</h3>
+<ul>
+<li>Verbindlich: Standards (IFRS/IAS) + Interpretationen (IFRIC/SIC)</li>
+<li>Rahmenkonzept: Grundlage, geht keinem Standard vor</li>
+</ul>
+
+<h3>Elementare Items</h3>
+<ul>
+<li>Vermögenswert: Ressource, Verfügungsmacht, Vergangenheit, Nutzenzufluss</li>
+<li>Schuld: gegenwärtige Pflicht → Ressourcenabfluss</li>
+<li>Ertrag: EK ↑ (nicht Einlage); Aufwand: EK ↓ (nicht Ausschüttung)</li>
+<li>Ansatz: Definition + wahrscheinlich + verlässlich bewertbar</li>
+</ul>
+<div class="formel">EK = Vermögenswerte − Schulden<br>ΔEK = Erträge − Aufwendungen + Einlagen − Ausschüttungen</div>
+<div class="merke">Einlage ≠ Ertrag, Dividende ≠ Aufwand.</div>
+
+<h3>Vonovia (IAS 40)</h3>
+<ul>
+<li>Investment Property: Miete/Wertsteigerung, Wahl einmal für alle</li>
+<li>Fair Value: Wertänderung in GuV (auch unrealisiert), keine Abschreibung, volatil</li>
+<li>Cost Model: AK − Abschreibung, stille Reserven, stabil</li>
+<li>Vonovia 2023: Bewertungsergebnis −10.651,2 Mio. € → Periodenergebnis −6.756,2; EK −13,0 %</li>
+</ul>
+<div class="merke">Fair Value: Marktwert schlägt auf Gewinn und EK durch, Cash unverändert.</div>
+
+<h3>Bilanz &amp; GuV lesen</h3>
+<ul>
+<li>Bilanz = Stichtag (Aktiva = Passiva); GuV = Zeitraum</li>
+<li>IAS 1.54: Mindestposten; kurzfristig = fällig/verbraucht ≤ 12 Monate oder im Geschäftszyklus</li>
+<li>Staffel: Umsatz − Umsatzkosten = Brutto → − Vertrieb/Verwaltung = Betriebsergebnis → − Finanzierung = EBT → − Steuer = Periodenergebnis</li>
+<li>GKV (nach Art) vs. UKV (nach Funktion): gleicher Gewinn; Bruttoergebnis nur UKV</li>
+<li><span class="rec">IFRS 18 ersetzt IAS 1 ab 1.1.2027</span></li>
+</ul>
+<div class="formel">Gesamtergebnis = Gewinn/Verlust + sonstiges Ergebnis (OCI)</div>
+
+<h3>Cashflow-Rechnung &amp; Segmentbericht</h3>
+<ul>
+<li>B-I-F: Betrieblich (dauerhaft +), Investition (meist −), Finanzierung</li>
+<li>Indirekt: Jahresüberschuss + Abschreibungen; Forderungen/Vorräte ↑ → minus; Verb. LuL ↑ → plus</li>
+<li>Endbestand = Zahlungsmittel in Bilanz</li>
+<li>Segmente (IFRS 8): nur kapitalmarktorientiert; Management Approach = „intern gesteuert, extern berichtet“; Überleitung auf Konzern</li>
+<li><span class="rec">Berichtspflichtig ab 10 % (Umsatz/Ergebnis/Vermögen); ≥ 75 % Außenumsatz abdecken</span></li>
+</ul>
+<div class="formel">Fonds Ende = Fonds Anfang + CF operativ + CF Investition + CF Finanzierung ± Wechselkurs<br>FCF = CF betrieblich − Auszahlungen Sachanlagen/Immaterielles</div>
+
+<h3>Jahreskennzahlen vergleichen</h3>
+<ul>
+<li>Drei Vergleiche: Zeit (Trend, Einmaleffekt?), Soll-Ist (Zielwert), Unternehmen (Branche)</li>
+<li>Stolpern: Definitionen, Saisonalität, UKV vs. GKV</li>
+<li>Bestand (Bilanz) vs. Strom (GuV): Ø im Nenner, Quartal annualisieren</li>
+<li>Einmaleffekte bereinigen (SAP 2023: Qualtrics-Verkauf)</li>
+</ul>
+<div class="merke">Prozentpunkte ≠ Prozent; Cash ≤ Quick ≤ Current.</div>
+
+<h3>Kennzahlen</h3>
+<table>
+<thead><tr><th>Kennzahl</th><th>Formel</th><th>Hoch =</th></tr></thead>
+<tbody>
+<tr><td>Bruttomarge</td><td>Bruttoergebnis / Umsatz</td><td>Preismacht</td></tr>
+<tr><td>EBIT(DA)-Marge</td><td>EBIT(DA) / Umsatz; EBITDA = EBIT + Abschreibungen</td><td>Ertragskraft</td></tr>
+<tr><td>Nettomarge</td><td>Jahresüberschuss / Umsatz</td><td>Rest beim Eigentümer</td></tr>
+<tr><td>Cash Ratio</td><td>Cash / kurzfr. Schulden</td><td>strengste</td></tr>
+<tr><td>Quick Ratio</td><td>(Cash + kurzfr. Inv. + Forderungen) / kurzfr. Schulden</td><td>ohne Vorräte</td></tr>
+<tr><td>Current Ratio</td><td>kurzfr. Vermögen / kurzfr. Schulden</td><td>&gt; 1 = gedeckt</td></tr>
+<tr><td>ROA</td><td>Jahresüberschuss / Bilanzsumme</td><td>Rendite aller Kapitalgeber</td></tr>
+<tr><td>ROE</td><td>Jahresüberschuss / EK</td><td>Rendite Eigentümer</td></tr>
+<tr><td>Verschuldungsgrad</td><td>FK / EK</td><td>Risiko, Hebel</td></tr>
+<tr><td>EK-Quote</td><td>EK / (EK + FK)</td><td>krisenfest</td></tr>
+<tr><td><span class="rec">Zinsdeckung</span></td><td><span class="rec">EBIT / Zinsaufwand</span></td><td><span class="rec">&lt; 1 kritisch, &gt; 3 komfortabel</span></td></tr>
+</tbody>
+</table>
+<div class="formel">Leverage: ROE = ROA + FK/EK × (ROA − i)</div>
+<ul>
+<li>ROA &gt; i → Hebel positiv; ROA &lt; i → negativ</li>
+<li>Bsp. i = 10 %: <span class="rec">ROA (vor Zinsen) 15 %</span>; FK/EK = 1 → ROE 20 %; FK/EK = 3 → ROE 30 %</li>
+</ul>
+
+<h3>Marktwert vs. Buchwert</h3>
+<div class="formel">Marktwert EK = Kurs × Aktien; M/B = Marktwert EK / Buchwert EK<br>EPS = Nettogewinn / Aktien; KGV = Kurs / EPS<br>Payout = Dividende / EPS; Dividendenrendite = Dividende / Kurs</div>
+<ul>
+<li>M/B &gt; 1: Markt sieht Werte außerhalb der Bilanz (Marke, Wachstum); &lt; 1: Markt zweifelt</li>
+<li>BMW 0,35 vs. Tesla 17,0</li>
+<li>KGV hoch = Wachstumserwartung oder teuer; bei Verlust unbrauchbar; nur Branchenvergleich</li>
+<li>Kurs fällt → Dividendenrendite steigt = Warnsignal; Payout &gt; 100 % = aus Substanz</li>
+<li><span class="rec">IAS 38: Forschung sofort Aufwand, selbst geschaffene Marken nie aktiviert → Buchwert &lt; Marktwert</span></li>
+</ul>
+
+<h3>IAS 16 Sachanlagen</h3>
+<ul>
+<li><span class="rec">AHK = Kaufpreis − Skonto + Zoll + Transport/Montage (+ Rückbau); keine Verwaltungskosten</span></li>
+<li><span class="rec">Planmäßig abschreiben über Nutzungsdauer; Grundstücke nie</span></li>
+<li><span class="rec">Folgebewertung: Anschaffungskosten (Standard) oder Neubewertung (Aufwertung → OCI)</span></li>
+<li><span class="rec">Abschreibung im 2. Jahr: nur Abschreibung als Aufwand, Anschaffung belastet GuV nie; nicht zahlungswirksam → im Cashflow addiert</span></li>
+<li><span class="rec">Wertminderung (IAS 36): Buchwert &gt; erzielbarer Betrag → GuV</span></li>
+</ul>
+<div class="formel"><span class="rec">Abschreibung p. a. = (AHK − Restwert) / Nutzungsdauer</span></div>
+
+<h3>IAS 38 Immaterielle VW &amp; F&amp;E-Kosten</h3>
+<ul>
+<li><span class="rec">Immateriell: identifizierbar, beherrscht, künftiger Nutzen; Ansatz wie IAS 16</span></li>
+<li><span class="rec">Nutzungsdauer bestimmbar → planmäßig; unbestimmbar → kein Abschreiben, jährlich Impairment-Test</span></li>
+<li><span class="rec">Forschung → immer Aufwand</span></li>
+<li><span class="rec">Entwicklung → aktivieren, wenn alle 6 Kriterien erfüllt (machbar, Absicht, Fähigkeit, Nutzen, Ressourcen, Kosten messbar); erst ab Erfüllung</span></li>
+<li><span class="rec">Nie aktivierbar: selbst geschaffene Marken, Kundenlisten, Goodwill</span></li>
+</ul>
+
+<h3>Unternehmenszusammenschlüsse &amp; Goodwill</h3>
+<ul>
+<li><span class="rec">Kontrolle (IFRS 10): Macht + variable Rückflüsse + Macht einsetzen; Regel &gt; 50 % Stimmrechte</span></li>
+<li><span class="rec">Tochter → Vollkonsolidierung (100 %, Fremdanteile NCI separat, Konzerninternes eliminieren); Joint Venture/assoziiert (ab ca. 20 %) → Equity-Methode</span></li>
+<li><span class="rec">IFRS 3 Akquisitionsmethode: Erwerber → Zeitpunkt → Vermögen/Schulden zum Fair Value → Goodwill</span></li>
+<li><span class="rec">Goodwill: keine planmäßige Abschreibung, nur jährlicher Impairment-Test</span></li>
+<li><span class="rec">Bsp. (Tsd. €): 900 + NCI 200 − Netto-Fair-Value 700 = Goodwill 400; negativ = Bargain Purchase → Ertrag</span></li>
+</ul>
+<div class="formel"><span class="rec">Goodwill = Gegenleistung + NCI + bisherige Anteile − Fair Value Nettovermögen</span></div>
+</section>
+<footer>Pinke Inhalte stammen aus Zusatzrecherche (Suchtreffer; „nicht verifiziert“ = nicht belegt) und sollten vor der Klausur mit den Folien abgeglichen werden.</footer>
+</body></html>
